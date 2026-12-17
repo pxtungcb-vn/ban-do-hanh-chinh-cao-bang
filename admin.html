@@ -24,12 +24,16 @@
   .btn-secondary{background:#e8edf2;color:#223;}
   .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);}
   #loginScreen{
-    max-width:420px;margin:12vh auto;background:#fff;border-radius:16px;padding:36px 30px;
+    max-width:420px;margin:10vh auto;background:#fff;border-radius:16px;padding:36px 30px;
     box-shadow:0 10px 40px rgba(0,0,0,.08);text-align:center;
   }
   #loginScreen h2{margin-top:0;font-size:19px;}
   #loginScreen p{color:#667;font-size:13.5px;}
+  #loginScreen .divider{margin:18px 0;color:#aab;font-size:12px;}
+  #loginScreen .epw-wrap{text-align:left;}
   #noAccessScreen{display:none;max-width:460px;margin:14vh auto;text-align:center;color:#667;font-size:14px;}
+  #forcePwScreen{display:none;max-width:420px;margin:10vh auto;}
+  #forcePwScreen p{color:#667;font-size:13px;}
   main{display:none;max-width:1100px;margin:0 auto;padding:22px;}
   .layout{display:grid;grid-template-columns:260px 1fr;gap:20px;}
   @media (max-width:860px){ .layout{grid-template-columns:1fr;} }
@@ -45,7 +49,7 @@
   .card h3{font-size:14.5px;margin:0 0 14px;color:var(--dark);}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   label{font-size:12px;color:#667;font-weight:600;display:block;margin-bottom:4px;}
-  input[type=text], input[type=number], input[type=tel], textarea, select{
+  input[type=text], input[type=number], input[type=tel], input[type=password], textarea, select{
     width:100%;padding:9px 10px;border-radius:8px;border:1px solid #dde3e8;font-size:13.5px;margin-bottom:12px;font-family:inherit;
   }
   textarea{resize:vertical;min-height:70px;}
@@ -60,11 +64,19 @@
   table{width:100%;border-collapse:collapse;font-size:13px;}
   th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eee;}
   th{color:#789;font-size:11px;text-transform:uppercase;}
-  .pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:600;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:600;white-space:nowrap;}
   .pill.admin{background:#fdecec;color:#b3261e;}
+  .pill.admin_cap2{background:#fdf3e3;color:#9a6700;}
+  .pill.user{background:#e8f0fb;color:#0b5394;}
   .pill.bien_tap{background:#e8f0fb;color:#0b5394;}
   .small-btn{background:#eef1f4;border-radius:6px;padding:5px 10px;font-size:11.5px;}
   .danger{color:#b3261e;}
+  #pwOverlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:3000;display:none;
+    align-items:center;justify-content:center;padding:16px;
+  }
+  #pwOverlay.show{display:flex;}
+  #pwOverlay .card{max-width:380px;width:100%;margin-bottom:0;}
 </style>
 </head>
 <body>
@@ -80,14 +92,42 @@
 <div id="loginScreen">
   <h2>Đăng nhập quản trị</h2>
   <p>Dùng tài khoản Google đã được cấp quyền để chỉnh sửa thông tin xã/phường.</p>
-  <button class="btn-primary" id="btnLogin">Đăng nhập với Google</button>
+  <button class="btn-primary" id="btnLogin" style="width:100%;">Đăng nhập với Google</button>
   <div class="msg err" id="loginErr"></div>
+
+  <div class="divider">— hoặc đăng nhập bằng tài khoản được cấp (Admin / Người dùng) —</div>
+  <div class="epw-wrap">
+    <label>Email</label>
+    <input type="text" id="epw_email" placeholder="ten@email.com" autocomplete="username" />
+    <label>Mật khẩu</label>
+    <input type="password" id="epw_mk" autocomplete="current-password" />
+  </div>
+  <button class="btn-secondary" id="btnLoginEpw" style="width:100%;">Đăng nhập</button>
+  <div class="msg err" id="loginErrEpw"></div>
 </div>
 
 <div id="noAccessScreen">
   <h2>Tài khoản chưa được cấp quyền</h2>
   <p>Email <b id="noAccessEmail"></b> chưa được gán quyền chỉnh sửa. Vui lòng liên hệ quản trị viên hệ thống để được cấp quyền.</p>
   <button class="btn-secondary" id="btnLogoutNoAccess">Đăng xuất</button>
+</div>
+
+<div id="forcePwScreen">
+  <div class="card">
+    <h3>Vui lòng đổi mật khẩu</h3>
+    <p>Đây là lần đăng nhập đầu tiên bằng mật khẩu được cấp. Vì lý do bảo mật, bạn cần đặt mật khẩu mới trước khi sử dụng hệ thống.</p>
+    <div class="msg" id="forcePwMsg"></div>
+    <label>Mật khẩu hiện tại (mật khẩu được cấp)</label>
+    <input type="password" id="fpw_cu" autocomplete="current-password" />
+    <label>Mật khẩu mới (từ 6 ký tự)</label>
+    <input type="password" id="fpw_moi" autocomplete="new-password" />
+    <label>Nhập lại mật khẩu mới</label>
+    <input type="password" id="fpw_moi2" autocomplete="new-password" />
+    <div class="row-actions" style="justify-content:stretch;">
+      <button class="btn-primary" id="btnXacNhanFpw" style="width:100%;">Xác nhận và tiếp tục</button>
+    </div>
+    <button class="btn-secondary" id="btnLogoutFpw" style="width:100%;margin-top:10px;">Đăng xuất</button>
+  </div>
 </div>
 
 <main id="mainApp">
@@ -108,10 +148,29 @@
   </div>
 </main>
 
+<div id="pwOverlay">
+  <div class="card">
+    <h3>Đổi mật khẩu</h3>
+    <div class="msg" id="pwMsg"></div>
+    <label>Mật khẩu hiện tại</label>
+    <input type="password" id="pw_cu" autocomplete="current-password" />
+    <label>Mật khẩu mới (từ 6 ký tự)</label>
+    <input type="password" id="pw_moi" autocomplete="new-password" />
+    <label>Nhập lại mật khẩu mới</label>
+    <input type="password" id="pw_moi2" autocomplete="new-password" />
+    <div class="row-actions">
+      <button class="btn-secondary" id="btnHuyDoiMk">Huỷ</button>
+      <button class="btn-primary" id="btnXacNhanDoiMk">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
 import {
-  getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut
+  getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, onAuthStateChanged, signOut,
+  EmailAuthProvider, reauthenticateWithCredential, updatePassword
 } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
 import {
   getFirestore, doc, getDoc, setDoc, collection, getDocs, deleteDoc, serverTimestamp
@@ -125,18 +184,58 @@ const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
 
 let currentUser = null;
-let currentRole = null; // { vai_tro: 'admin'|'bien_tap', xa_id, ten }
+let currentRole = null; // { vai_tro: 'admin'|'admin_cap2'|'user', xa_id, ten, phai_doi_mk }
 let allXa = [];
 
+// ---------- Nhãn & dịch lỗi ----------
+function nhanVaiTro(vt){
+  if(vt==='admin') return 'Quản trị cấp cao';
+  if(vt==='admin_cap2') return 'Quản trị viên (Admin)';
+  if(vt==='user') return 'Người dùng';
+  if(vt==='bien_tap') return 'Biên tập';
+  return vt;
+}
+function dichLoiFirebase(e){
+  const code = e && e.code || '';
+  const map = {
+    'auth/email-already-in-use':'Email này đã được đăng ký trước đó.',
+    'auth/invalid-email':'Email không hợp lệ.',
+    'auth/weak-password':'Mật khẩu quá yếu (tối thiểu 6 ký tự).',
+    'auth/wrong-password':'Mật khẩu hiện tại không đúng.',
+    'auth/user-not-found':'Không tìm thấy tài khoản với email này.',
+    'auth/invalid-credential':'Email hoặc mật khẩu không đúng.',
+    'auth/too-many-requests':'Bạn thử sai quá nhiều lần, vui lòng thử lại sau ít phút.',
+    'auth/requires-recent-login':'Phiên đăng nhập đã cũ. Vui lòng đăng xuất, đăng nhập lại rồi thử lại.'
+  };
+  return map[code] || (e && e.message) || 'Đã có lỗi xảy ra.';
+}
+
+// ---------- Đăng nhập ----------
 document.getElementById('btnLogin').onclick = async ()=>{
   try{
     await signInWithPopup(auth, provider);
   }catch(e){
-    document.getElementById('loginErr').textContent = 'Đăng nhập thất bại: ' + e.message;
+    document.getElementById('loginErr').textContent = 'Đăng nhập thất bại: ' + dichLoiFirebase(e);
     document.getElementById('loginErr').style.display = 'block';
   }
 };
+document.getElementById('btnLoginEpw').onclick = async ()=>{
+  const email = document.getElementById('epw_email').value.trim();
+  const mk = document.getElementById('epw_mk').value;
+  const err = document.getElementById('loginErrEpw');
+  err.style.display = 'none';
+  if(!email || !mk){
+    err.textContent = 'Vui lòng nhập đầy đủ email và mật khẩu.'; err.style.display='block'; return;
+  }
+  try{
+    await signInWithEmailAndPassword(auth, email, mk);
+  }catch(e){
+    err.textContent = 'Đăng nhập thất bại: ' + dichLoiFirebase(e);
+    err.style.display = 'block';
+  }
+};
 document.getElementById('btnLogoutNoAccess').onclick = ()=> signOut(auth);
+document.getElementById('btnLogoutFpw').onclick = ()=> signOut(auth);
 
 onAuthStateChanged(auth, async (user)=>{
   if(!user){
@@ -158,28 +257,117 @@ onAuthStateChanged(auth, async (user)=>{
     return;
   }
   currentRole = roleSnap.data();
-  renderUserBox(user);
-  show('main');
-  await loadXaList();
-  initTabs();
+  if(currentRole.phai_doi_mk === true){
+    show('forcepw');
+    return;
+  }
+  await vaoApp();
 });
 
 function show(which){
   document.getElementById('loginScreen').style.display = which==='login' ? 'block':'none';
   document.getElementById('noAccessScreen').style.display = which==='noaccess' ? 'block':'none';
+  document.getElementById('forcePwScreen').style.display = which==='forcepw' ? 'block':'none';
   document.getElementById('mainApp').style.display = which==='main' ? 'block':'none';
 }
 
+async function vaoApp(){
+  renderUserBox(currentUser);
+  show('main');
+  await loadXaList();
+  initTabs();
+}
+
 function renderUserBox(user){
+  const laTaiKhoanMatKhau = !!(user.providerData[0] && user.providerData[0].providerId === 'password');
   document.getElementById('userBox').innerHTML = `
     <img src="${user.photoURL||''}" onerror="this.style.display='none'">
     <div>
       <div>${user.displayName||user.email}</div>
-      <div style="opacity:.75;font-size:11px;">${currentRole.vai_tro==='admin' ? 'Quản trị viên' : 'Biên tập — ' + (currentRole.ten||currentRole.xa_id)}</div>
+      <div style="opacity:.75;font-size:11px;">${nhanVaiTro(currentRole.vai_tro)}${currentRole.xa_id ? ' — ' + (currentRole.ten||currentRole.xa_id) : ''}</div>
     </div>
+    ${laTaiKhoanMatKhau ? '<button class="btn-ghost" id="btnDoiMk">Đổi mật khẩu</button>' : ''}
     <button class="btn-ghost" id="btnLogout">Đăng xuất</button>
   `;
   document.getElementById('btnLogout').onclick = ()=> signOut(auth);
+  if(laTaiKhoanMatKhau){
+    document.getElementById('btnDoiMk').onclick = moPwOverlay;
+  }
+}
+
+// ---------- Đổi mật khẩu ----------
+async function doiMatKhau(mkCu, mkMoi){
+  const cred = EmailAuthProvider.credential(currentUser.email, mkCu);
+  await reauthenticateWithCredential(currentUser, cred);
+  await updatePassword(currentUser, mkMoi);
+}
+
+function moPwOverlay(){
+  document.getElementById('pw_cu').value = '';
+  document.getElementById('pw_moi').value = '';
+  document.getElementById('pw_moi2').value = '';
+  document.getElementById('pwMsg').style.display = 'none';
+  document.getElementById('pwOverlay').classList.add('show');
+}
+function dongPwOverlay(){
+  document.getElementById('pwOverlay').classList.remove('show');
+}
+document.getElementById('btnHuyDoiMk').onclick = dongPwOverlay;
+document.getElementById('btnXacNhanDoiMk').onclick = async ()=>{
+  const cu = document.getElementById('pw_cu').value;
+  const moi = document.getElementById('pw_moi').value;
+  const moi2 = document.getElementById('pw_moi2').value;
+  const msg = document.getElementById('pwMsg');
+  if(moi.length < 6){ msg.textContent='Mật khẩu mới phải từ 6 ký tự.'; msg.className='msg err'; return; }
+  if(moi !== moi2){ msg.textContent='Mật khẩu nhập lại không khớp.'; msg.className='msg err'; return; }
+  msg.textContent = 'Đang xử lý...'; msg.className = 'msg ok';
+  try{
+    await doiMatKhau(cu, moi);
+    msg.textContent = 'Đổi mật khẩu thành công.'; msg.className = 'msg ok';
+    setTimeout(dongPwOverlay, 900);
+  }catch(e){
+    msg.textContent = 'Lỗi: ' + dichLoiFirebase(e); msg.className = 'msg err';
+  }
+};
+
+document.getElementById('btnXacNhanFpw').onclick = async ()=>{
+  const cu = document.getElementById('fpw_cu').value;
+  const moi = document.getElementById('fpw_moi').value;
+  const moi2 = document.getElementById('fpw_moi2').value;
+  const msg = document.getElementById('forcePwMsg');
+  if(moi.length < 6){ msg.textContent='Mật khẩu mới phải từ 6 ký tự.'; msg.className='msg err'; return; }
+  if(moi !== moi2){ msg.textContent='Mật khẩu nhập lại không khớp.'; msg.className='msg err'; return; }
+  msg.textContent = 'Đang xử lý...'; msg.className = 'msg ok';
+  try{
+    await doiMatKhau(cu, moi);
+    await setDoc(doc(db,'bdhc_phan_quyen',(currentUser.email||'').toLowerCase()), { phai_doi_mk:false }, { merge:true });
+    currentRole.phai_doi_mk = false;
+    await vaoApp();
+  }catch(e){
+    msg.textContent = 'Lỗi: ' + dichLoiFirebase(e); msg.className = 'msg err';
+  }
+};
+
+// ---------- Tạo tài khoản đăng nhập (email/mật khẩu) qua app Firebase phụ ----------
+// Dùng 1 app Firebase thứ cấp để tạo tài khoản mới mà KHÔNG làm đăng xuất
+// phiên đăng nhập hiện tại của người đang thao tác (admin/super admin).
+async function taoTaiKhoanMatKhau(email, matKhau){
+  const tenAppPhu = 'Phu_' + Date.now();
+  const appPhu = initializeApp(FIREBASE_CONFIG, tenAppPhu);
+  const authPhu = getAuth(appPhu);
+  try{
+    const cred = await createUserWithEmailAndPassword(authPhu, email, matKhau);
+    await signOut(authPhu);
+    return cred.user.uid;
+  } finally {
+    await deleteApp(appPhu);
+  }
+}
+function taoMatKhauNgauNhien(){
+  const bang = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
+  let s = '';
+  for(let i=0;i<10;i++) s += bang[Math.floor(Math.random()*bang.length)];
+  return s;
 }
 
 async function loadXaList(){
@@ -193,13 +381,17 @@ async function loadXaList(){
 
   const sel = document.getElementById('xaSelect');
   sel.style.display = 'block';
-  if(currentRole.vai_tro==='admin'){
+  sel.disabled = false;
+  const vt = currentRole.vai_tro;
+  if(vt==='admin' || vt==='admin_cap2'){
     sel.innerHTML = allXa.map(x=>`<option value="${x.id}">${x.ten}</option>`).join('');
     document.getElementById('adminTabs').style.display='block';
+    document.getElementById('tabSeed').style.display = (vt==='admin') ? 'block' : 'none';
   } else {
     const mine = allXa.find(x=>x.id===currentRole.xa_id);
     sel.innerHTML = mine ? `<option value="${mine.id}">${mine.ten}</option>` : '<option>— Không tìm thấy đơn vị —</option>';
     sel.disabled = true;
+    document.getElementById('adminTabs').style.display='none';
   }
   sel.onchange = ()=> renderEditForm(sel.value);
   if(sel.value) renderEditForm(sel.value);
@@ -326,87 +518,135 @@ async function saveXa(xaId){
     Object.assign(x, updated);
     msg.textContent = 'Đã lưu thành công.'; msg.className='msg ok';
   }catch(e){
-    msg.textContent = 'Lỗi khi lưu: ' + e.message; msg.className='msg err';
+    msg.textContent = 'Lỗi khi lưu: ' + dichLoiFirebase(e); msg.className='msg err';
   }
 }
 
-// ---------- Quản lý người dùng (chỉ admin) ----------
+// ---------- Quản lý người dùng (Super Admin + Admin) ----------
 function initTabs(){
-  if(currentRole.vai_tro !== 'admin') return;
+  const vt = currentRole.vai_tro;
+  if(vt !== 'admin' && vt !== 'admin_cap2') return;
   document.getElementById('tabUsers').onclick = renderUsersTab;
-  document.getElementById('tabSeed').onclick = renderSeedTab;
+  if(vt === 'admin'){
+    document.getElementById('tabSeed').onclick = renderSeedTab;
+  }
 }
 
 async function renderUsersTab(){
   document.getElementById('xaSelect').style.display='none';
+  const vt = currentRole.vai_tro;
+  const laSuperAdmin = vt === 'admin';
+
   let users = [];
   const snap = await getDocs(collection(db,'bdhc_phan_quyen'));
   snap.forEach(d=> users.push({ id:d.id, ...d.data() }));
 
+  // Admin cấp quản lý chỉ thấy và quản lý được các tài khoản Người dùng (user).
+  const danhSach = laSuperAdmin ? users : users.filter(u=>u.vai_tro==='user');
+
   const xaOptions = allXa.map(x=>`<option value="${x.id}">${x.ten}</option>`).join('');
+  const vaiTroOptions = laSuperAdmin
+    ? `<option value="user">Người dùng (chỉ 1 xã/phường)</option>
+       <option value="admin_cap2">Admin (được tạo tài khoản Người dùng)</option>`
+    : `<option value="user">Người dùng (chỉ 1 xã/phường)</option>`;
+
   document.getElementById('content').innerHTML = `
     <div class="card">
-      <h3>Thêm / cập nhật người dùng</h3>
+      <h3>${laSuperAdmin ? 'Tạo tài khoản Admin / Người dùng' : 'Tạo tài khoản Người dùng'}</h3>
       <div class="msg" id="userMsg"></div>
-      <label>Email Google</label>
-      <input type="text" id="u_email" placeholder="ten@gmail.com" />
       <label>Họ tên hiển thị</label>
       <input type="text" id="u_ten" placeholder="Nguyễn Văn A" />
-      <label>Vai trò</label>
-      <select id="u_vaitro">
-        <option value="bien_tap">Biên tập (chỉ 1 xã/phường)</option>
-        <option value="admin">Quản trị viên (toàn quyền)</option>
-      </select>
+      <label>Email đăng nhập</label>
+      <input type="text" id="u_email" placeholder="ten@email.com" />
+      <label>Mật khẩu ban đầu (từ 6 ký tự — sẽ phải đổi khi đăng nhập lần đầu)</label>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="u_mk" placeholder="VD: CaoBang@2026" style="flex:1;" />
+        <button type="button" class="btn-secondary" id="btnGenMk" style="white-space:nowrap;">Tạo ngẫu nhiên</button>
+      </div>
+      ${laSuperAdmin ? `<label>Vai trò</label><select id="u_vaitro">${vaiTroOptions}</select>` : `<input type="hidden" id="u_vaitro" value="user" />`}
       <div id="xaPickWrap">
         <label>Xã / phường được phân công</label>
         <select id="u_xaid">${xaOptions}</select>
       </div>
       <div class="row-actions">
-        <button class="btn-primary" id="btnAddUser">Lưu</button>
+        <button class="btn-primary" id="btnAddUser">Tạo tài khoản</button>
       </div>
     </div>
     <div class="card">
-      <h3>Danh sách người dùng đã cấp quyền</h3>
+      <h3>Danh sách tài khoản${laSuperAdmin ? '' : ' Người dùng'}</h3>
       <table>
-        <thead><tr><th>Email</th><th>Tên</th><th>Vai trò</th><th>Xã/phường</th><th></th></tr></thead>
+        <thead><tr><th>Email</th><th>Tên</th><th>Vai trò</th><th>Xã/phường</th><th>Mật khẩu</th><th></th></tr></thead>
         <tbody>
-          ${users.map(u=>`
+          ${danhSach.map(u=>`
             <tr>
               <td>${u.id}</td>
               <td>${u.ten||''}</td>
-              <td><span class="pill ${u.vai_tro}">${u.vai_tro==='admin'?'Quản trị':'Biên tập'}</span></td>
+              <td><span class="pill ${u.vai_tro}">${nhanVaiTro(u.vai_tro)}</span></td>
               <td>${u.xa_id ? (allXa.find(x=>x.id===u.xa_id)?.ten || u.xa_id) : '—'}</td>
-              <td><button class="small-btn danger" data-email="${u.id}">Xoá</button></td>
+              <td>${u.vai_tro==='admin' ? '—' : (u.phai_doi_mk===false ? '<span style="color:#1a7a3a;">Đã đổi</span>' : '<span style="color:#b3261e;">Chưa đổi</span>')}</td>
+              <td>${u.vai_tro!=='admin' ? `<button class="small-btn danger" data-email="${u.id}">Xoá quyền</button>` : ''}</td>
             </tr>`).join('')}
         </tbody>
       </table>
+      <p style="font-size:11.5px;color:#889;margin-top:8px;">
+        "Xoá quyền" chỉ gỡ quyền truy cập trong hệ thống này, không xoá tài khoản đăng nhập đã tạo trên Firebase.
+      </p>
     </div>
   `;
-  document.getElementById('u_vaitro').onchange = (e)=>{
-    document.getElementById('xaPickWrap').style.display = e.target.value==='admin' ? 'none':'block';
+
+  if(laSuperAdmin){
+    document.getElementById('u_vaitro').onchange = (e)=>{
+      document.getElementById('xaPickWrap').style.display = e.target.value==='user' ? 'block':'none';
+    };
+  }
+  document.getElementById('btnGenMk').onclick = ()=>{
+    document.getElementById('u_mk').value = taoMatKhauNgauNhien();
   };
   document.getElementById('btnAddUser').onclick = async ()=>{
-    const email = document.getElementById('u_email').value.trim().toLowerCase();
     const ten = document.getElementById('u_ten').value.trim();
+    const email = document.getElementById('u_email').value.trim().toLowerCase();
+    const mk = document.getElementById('u_mk').value;
     const vaitro = document.getElementById('u_vaitro').value;
     const xaid = document.getElementById('u_xaid').value;
     const msg = document.getElementById('userMsg');
-    if(!email){ msg.textContent='Vui lòng nhập email.'; msg.className='msg err'; return; }
+    if(!email || !mk || mk.length < 6){
+      msg.textContent = 'Vui lòng nhập email và mật khẩu (tối thiểu 6 ký tự).'; msg.className='msg err'; return;
+    }
+    if(!laSuperAdmin && vaitro !== 'user'){
+      msg.textContent = 'Bạn chỉ được phép tạo tài khoản Người dùng.'; msg.className='msg err'; return;
+    }
+    msg.textContent = 'Đang tạo tài khoản đăng nhập...'; msg.className='msg ok';
+    try{
+      await taoTaiKhoanMatKhau(email, mk);
+    }catch(e){
+      msg.textContent = 'Lỗi tạo tài khoản đăng nhập: ' + dichLoiFirebase(e); msg.className='msg err';
+      return;
+    }
     try{
       await setDoc(doc(db,'bdhc_phan_quyen',email), {
-        ten, vai_tro: vaitro, xa_id: vaitro==='admin' ? null : xaid, cap_boi: currentUser.email
+        ten,
+        vai_tro: vaitro,
+        xa_id: vaitro==='user' ? xaid : null,
+        cap_boi: currentUser.email,
+        tao_luc: serverTimestamp(),
+        phai_doi_mk: true
       });
-      msg.textContent = 'Đã lưu quyền cho ' + email; msg.className='msg ok';
+      msg.innerHTML = `Đã tạo tài khoản <b>${email}</b>. Mật khẩu ban đầu: <b>${mk}</b> — vui lòng thông báo cho người dùng qua kênh khác (điện thoại/Zalo) và yêu cầu đổi mật khẩu ngay sau khi đăng nhập lần đầu.`;
+      msg.className='msg ok';
       renderUsersTab();
     }catch(e){
-      msg.textContent = 'Lỗi: ' + e.message; msg.className='msg err';
+      msg.textContent = 'Đã tạo tài khoản đăng nhập nhưng lỗi khi lưu phân quyền: ' + dichLoiFirebase(e); msg.className='msg err';
     }
   };
   document.querySelectorAll('[data-email]').forEach(btn=>{
     btn.onclick = async ()=>{
-      if(!confirm('Xoá quyền của ' + btn.dataset.email + '?')) return;
-      await deleteDoc(doc(db,'bdhc_phan_quyen',btn.dataset.email));
-      renderUsersTab();
+      if(!confirm('Xoá quyền truy cập của ' + btn.dataset.email + '?')) return;
+      try{
+        await deleteDoc(doc(db,'bdhc_phan_quyen',btn.dataset.email));
+        renderUsersTab();
+      }catch(e){
+        alert('Lỗi: ' + dichLoiFirebase(e));
+      }
     };
   });
 }
@@ -436,7 +676,7 @@ async function renderSeedTab(){
       msg.textContent = 'Đã nhập xong ' + SEED_DATA.length + ' đơn vị.';
       await loadXaList();
     }catch(e){
-      msg.textContent = 'Lỗi: ' + e.message; msg.className='msg err';
+      msg.textContent = 'Lỗi: ' + dichLoiFirebase(e); msg.className='msg err';
     }
   };
 }
