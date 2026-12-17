@@ -238,19 +238,27 @@ window.closePanel = function(){
 // bản đồ các tên ở gần nhau sẽ tách xa nhau trên màn hình, giúp chạm chính xác.
 function renderHotspots(list){
   list.forEach(d=>{
-    const pos = PIXEL_POS[d.id];
-    if(!pos) return;
-    const latlng = pxToLatLng(pos[0], pos[1]);
-    const c = L.circleMarker(latlng, {
-      radius: 26,
-      stroke:false, fill:true, fillOpacity:0.001, fillColor:'#c8102e',
-      interactive:true, bubblingMouseEvents:false
-    }).addTo(map);
-    c.bindTooltip(d.ten, { direction:'top', offset:[0,-6] });
-    c.on('mouseover', ()=> c.setStyle({ fillOpacity:0.18 }));
-    c.on('mouseout', ()=> c.setStyle({ fillOpacity:0.001 }));
-    c.on('click', ()=> openPanel(d));
-    hotspots[d.id] = c;
+    // Bọc từng bản ghi trong try/catch: nếu một xã, phường có dữ liệu bị lỗi/thiếu
+    // trường (ví dụ dữ liệu nhập thử nghiệm trong Firestore), chỉ bỏ qua đúng
+    // xã, phường đó, không để lỗi làm dừng cả vòng lặp — tránh tái diễn lỗi
+    // "mất vùng chạm hàng loạt" và hỏng luôn việc khởi tạo ô tìm kiếm phía sau.
+    try{
+      const pos = PIXEL_POS[d.id];
+      if(!pos) return;
+      const latlng = pxToLatLng(pos[0], pos[1]);
+      const c = L.circleMarker(latlng, {
+        radius: 26,
+        stroke:false, fill:true, fillOpacity:0.001, fillColor:'#c8102e',
+        interactive:true, bubblingMouseEvents:false
+      }).addTo(map);
+      c.bindTooltip(String(d.ten || d.id || ''), { direction:'top', offset:[0,-6] });
+      c.on('mouseover', ()=> c.setStyle({ fillOpacity:0.18 }));
+      c.on('mouseout', ()=> c.setStyle({ fillOpacity:0.001 }));
+      c.on('click', ()=> openPanel(d));
+      hotspots[d.id] = c;
+    }catch(e){
+      console.warn('Bỏ qua vùng chạm lỗi cho đơn vị:', d && d.id, e);
+    }
   });
 }
 
@@ -284,7 +292,7 @@ function setupSearch(list){
     const q = box.value.trim().toLowerCase();
     if(!q){ results.style.display='none'; return; }
     const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-    const matches = list.filter(d=> norm(d.ten).includes(norm(q))).slice(0,8);
+    const matches = list.filter(d=> d && typeof d.ten === 'string' && norm(d.ten).includes(norm(q))).slice(0,8);
     if(matches.length===0){ results.style.display='none'; return; }
     results.innerHTML = matches.map(d=>`<div data-id="${d.id}">${d.ten}</div>`).join('');
     results.style.display='block';
