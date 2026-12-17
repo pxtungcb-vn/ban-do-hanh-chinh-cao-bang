@@ -9,11 +9,11 @@ export const SEED_DATA = [
     "dan_so_nguoi": 41157,
     "mat_do_nguoi_km2": 742.4,
     "hinh_thanh_tu": [
-      "Phường Sông Hiến (TP Cao Bằng)",
-      "Phường Đề Thám (TP Cao Bằng)",
-      "Phường Hợp Giang (TP Cao Bằng)",
-      "Xã Hưng Đạo (TP Cao Bằng)",
-      "Xã Hoàng Tung (Hoà An)"
+      "Phường Sông Hiến (thuộc Thành phố Cao Bằng cũ)",
+      "Phường Đề Thám (thuộc Thành phố Cao Bằng cũ)",
+      "Phường Hợp Giang (thuộc Thành phố Cao Bằng cũ)",
+      "Xã Hưng Đạo (thuộc Thành phố Cao Bằng cũ)",
+      "Xã Hoàng Tung (thuộc huyện Hoà An cũ)"
     ],
     "lat": 22.6592,
     "lon": 106.2603,
@@ -50,9 +50,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 19507,
     "mat_do_nguoi_km2": 665.5,
     "hinh_thanh_tu": [
-      "Phường Ngọc Xuân (TP Cao Bằng)",
-      "Phường Sông Bằng (TP Cao Bằng)",
-      "Xã Vĩnh Quang (TP Cao Bằng)"
+      "Phường Ngọc Xuân (thuộc Thành phố Cao Bằng cũ)",
+      "Phường Sông Bằng (thuộc Thành phố Cao Bằng cũ)",
+      "Xã Vĩnh Quang (thuộc Thành phố Cao Bằng cũ)"
     ],
     "lat": 22.6869,
     "lon": 106.2492,
@@ -89,11 +89,11 @@ export const SEED_DATA = [
     "dan_so_nguoi": 18204,
     "mat_do_nguoi_km2": 216.0,
     "hinh_thanh_tu": [
-      "Phường Duyệt Trung (TP Cao Bằng)",
-      "Phường Hoà Chung (TP Cao Bằng)",
-      "Phường Tân Giang (TP Cao Bằng)",
-      "Xã Chu Trinh (TP Cao Bằng)",
-      "Xã Lê Chung (Hoà An)"
+      "Phường Duyệt Trung (thuộc Thành phố Cao Bằng cũ)",
+      "Phường Hoà Chung (thuộc Thành phố Cao Bằng cũ)",
+      "Phường Tân Giang (thuộc Thành phố Cao Bằng cũ)",
+      "Xã Chu Trinh (thuộc Thành phố Cao Bằng cũ)",
+      "Xã Lê Chung (thuộc huyện Hoà An cũ)"
     ],
     "lat": 22.6328,
     "lon": 106.2861,
@@ -130,9 +130,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 14198,
     "mat_do_nguoi_km2": 87.7,
     "hinh_thanh_tu": [
-      "Xã Mông Ân (Bảo Lâm)",
-      "Xã Vĩnh Phong (Bảo Lâm)",
-      "Thị trấn Pác Miầu (Bảo Lâm)"
+      "Xã Mông Ân (thuộc huyện Bảo Lâm cũ)",
+      "Xã Vĩnh Phong (thuộc huyện Bảo Lâm cũ)",
+      "Thị trấn Pác Miầu (thuộc huyện Bảo Lâm cũ)"
     ],
     "lat": 22.83028,
     "lon": 105.49444,
@@ -169,8 +169,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 11807,
     "mat_do_nguoi_km2": 68.2,
     "hinh_thanh_tu": [
-      "Xã Vĩnh Quang (Bảo Lâm)",
-      "Xã Lý Bôn (Bảo Lâm)"
+      "Xã Vĩnh Quang (thuộc huyện Bảo Lâm cũ)",
+      "Xã Lý Bôn (thuộc huyện Bảo Lâm cũ)"
     ],
     "lat": 22.9474,
     "lon": 105.5007,
@@ -207,8 +207,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 10140,
     "mat_do_nguoi_km2": 68.4,
     "hinh_thanh_tu": [
-      "Xã Nam Cao (Bảo Lâm)",
-      "Xã Nam Quang (Bảo Lâm)"
+      "Xã Nam Cao (thuộc huyện Bảo Lâm cũ)",
+      "Xã Nam Quang (thuộc huyện Bảo Lâm cũ)"
     ],
     "lat": 22.9083,
     "lon": 105.4233,
@@ -245,8 +245,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 15245,
     "mat_do_nguoi_km2": 88.2,
     "hinh_thanh_tu": [
-      "Xã Thạch Lâm (Bảo Lâm)",
-      "Xã Quảng Lâm (Bảo Lâm)"
+      "Xã Thạch Lâm (thuộc huyện Bảo Lâm cũ)",
+      "Xã Quảng Lâm (thuộc huyện Bảo Lâm cũ)"
     ],
     "lat": 22.8,
     "lon": 105.35,
@@ -283,9 +283,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 12810,
     "mat_do_nguoi_km2": 76.4,
     "hinh_thanh_tu": [
-      "Xã Thái Học (Bảo Lâm)",
-      "Xã Thái Sơn (Bảo Lâm)",
-      "Xã Yên Thổ (Bảo Lâm)"
+      "Xã Thái Học (thuộc huyện Bảo Lâm cũ)",
+      "Xã Thái Sơn (thuộc huyện Bảo Lâm cũ)",
+      "Xã Yên Thổ (thuộc huyện Bảo Lâm cũ)"
     ],
     "lat": 22.78,
     "lon": 105.55,
@@ -322,9 +322,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 10889,
     "mat_do_nguoi_km2": 91.7,
     "hinh_thanh_tu": [
-      "Xã Bảo Toàn (Bảo Lạc)",
-      "Xã Hồng Trị (Bảo Lạc)",
-      "Thị trấn Bảo Lạc (Bảo Lạc)"
+      "Xã Bảo Toàn (thuộc huyện Bảo Lạc cũ)",
+      "Xã Hồng Trị (thuộc huyện Bảo Lạc cũ)",
+      "Thị trấn Bảo Lạc (thuộc huyện Bảo Lạc cũ)"
     ],
     "lat": 22.9492,
     "lon": 105.6806,
@@ -361,8 +361,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 10134,
     "mat_do_nguoi_km2": 59.5,
     "hinh_thanh_tu": [
-      "Xã Cốc Pàng (Bảo Lạc)",
-      "Xã Đức Hạnh (Bảo Lâm)"
+      "Xã Cốc Pàng (thuộc huyện Bảo Lạc cũ)",
+      "Xã Đức Hạnh (thuộc huyện Bảo Lâm cũ)"
     ],
     "lat": 23.036327,
     "lon": 105.621118,
@@ -399,8 +399,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 8397,
     "mat_do_nguoi_km2": 62.4,
     "hinh_thanh_tu": [
-      "Xã Thượng Hà (Bảo Lạc)",
-      "Xã Cô Ba (Bảo Lạc)"
+      "Xã Thượng Hà (thuộc huyện Bảo Lạc cũ)",
+      "Xã Cô Ba (thuộc huyện Bảo Lạc cũ)"
     ],
     "lat": 22.9881,
     "lon": 105.7425,
@@ -437,8 +437,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 6563,
     "mat_do_nguoi_km2": 59.7,
     "hinh_thanh_tu": [
-      "Xã Phan Thanh (Bảo Lạc)",
-      "Xã Khánh Xuân (Bảo Lạc)"
+      "Xã Phan Thanh (thuộc huyện Bảo Lạc cũ)",
+      "Xã Khánh Xuân (thuộc huyện Bảo Lạc cũ)"
     ],
     "lat": 22.939,
     "lon": 105.774,
@@ -475,8 +475,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 5669,
     "mat_do_nguoi_km2": 46.1,
     "hinh_thanh_tu": [
-      "Xã Hồng An (Bảo Lạc)",
-      "Xã Xuân Trường (Bảo Lạc)"
+      "Xã Hồng An (thuộc huyện Bảo Lạc cũ)",
+      "Xã Xuân Trường (thuộc huyện Bảo Lạc cũ)"
     ],
     "lat": 22.98,
     "lon": 105.77,
@@ -513,9 +513,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 9354,
     "mat_do_nguoi_km2": 76.4,
     "hinh_thanh_tu": [
-      "Xã Hưng Thịnh (Bảo Lạc)",
-      "Xã Kim Cúc (Bảo Lạc)",
-      "Xã Hưng Đạo (Bảo Lạc)"
+      "Xã Hưng Thịnh (thuộc huyện Bảo Lạc cũ)",
+      "Xã Kim Cúc (thuộc huyện Bảo Lạc cũ)",
+      "Xã Hưng Đạo (thuộc huyện Bảo Lạc cũ)"
     ],
     "lat": 22.7,
     "lon": 105.72,
@@ -552,8 +552,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 7373,
     "mat_do_nguoi_km2": 55.1,
     "hinh_thanh_tu": [
-      "Xã Đình Phùng (Bảo Lạc)",
-      "Xã Huy Giáp (Bảo Lạc)"
+      "Xã Đình Phùng (thuộc huyện Bảo Lạc cũ)",
+      "Xã Huy Giáp (thuộc huyện Bảo Lạc cũ)"
     ],
     "lat": 22.96,
     "lon": 105.83,
@@ -590,8 +590,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 5578,
     "mat_do_nguoi_km2": 57.3,
     "hinh_thanh_tu": [
-      "Xã Sơn Lập (Bảo Lạc)",
-      "Xã Sơn Lộ (Bảo Lạc)"
+      "Xã Sơn Lập (thuộc huyện Bảo Lạc cũ)",
+      "Xã Sơn Lộ (thuộc huyện Bảo Lạc cũ)"
     ],
     "lat": 22.7317,
     "lon": 105.6492,
@@ -628,9 +628,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 9458,
     "mat_do_nguoi_km2": 100.3,
     "hinh_thanh_tu": [
-      "Xã Đa Thông (Hà Quảng)",
-      "Xã Lương Can (Hà Quảng)",
-      "Thị trấn Thông Nông (Hà Quảng)"
+      "Xã Đa Thông (thuộc huyện Hà Quảng cũ)",
+      "Xã Lương Can (thuộc huyện Hà Quảng cũ)",
+      "Thị trấn Thông Nông (thuộc huyện Hà Quảng cũ)"
     ],
     "lat": 22.78528,
     "lon": 105.98306,
@@ -667,9 +667,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 10375,
     "mat_do_nguoi_km2": 71.7,
     "hinh_thanh_tu": [
-      "Xã Cần Nông (Hà Quảng)",
-      "Xã Lương Thông (Hà Quảng)",
-      "Xã Cần Yên (Hà Quảng)"
+      "Xã Cần Nông (thuộc huyện Hà Quảng cũ)",
+      "Xã Lương Thông (thuộc huyện Hà Quảng cũ)",
+      "Xã Cần Yên (thuộc huyện Hà Quảng cũ)"
     ],
     "lat": 22.92,
     "lon": 105.95,
@@ -706,9 +706,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 6507,
     "mat_do_nguoi_km2": 54.9,
     "hinh_thanh_tu": [
-      "Xã Thanh Long (Hà Quảng)",
-      "Xã Yên Sơn (Hà Quảng)",
-      "Xã Ngọc Động (Hà Quảng)"
+      "Xã Thanh Long (thuộc huyện Hà Quảng cũ)",
+      "Xã Yên Sơn (thuộc huyện Hà Quảng cũ)",
+      "Xã Ngọc Động (thuộc huyện Hà Quảng cũ)"
     ],
     "lat": 22.95,
     "lon": 106.12,
@@ -745,10 +745,10 @@ export const SEED_DATA = [
     "dan_so_nguoi": 12736,
     "mat_do_nguoi_km2": 88.9,
     "hinh_thanh_tu": [
-      "Xã Quý Quân (Hà Quảng)",
-      "Xã Sóc Hà (Hà Quảng)",
-      "Xã Trường Hà (Hà Quảng)",
-      "Thị trấn Xuân Hoà (Hà Quảng)"
+      "Xã Quý Quân (thuộc huyện Hà Quảng cũ)",
+      "Xã Sóc Hà (thuộc huyện Hà Quảng cũ)",
+      "Xã Trường Hà (thuộc huyện Hà Quảng cũ)",
+      "Thị trấn Xuân Hoà (thuộc huyện Hà Quảng cũ)"
     ],
     "lat": 22.9789,
     "lon": 106.0517,
@@ -785,8 +785,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 7221,
     "mat_do_nguoi_km2": 74.0,
     "hinh_thanh_tu": [
-      "Xã Thượng Thôn (Hà Quảng)",
-      "Xã Lũng Nặm (Hà Quảng)"
+      "Xã Thượng Thôn (thuộc huyện Hà Quảng cũ)",
+      "Xã Lũng Nặm (thuộc huyện Hà Quảng cũ)"
     ],
     "lat": 22.98,
     "lon": 106.25,
@@ -823,9 +823,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 6854,
     "mat_do_nguoi_km2": 68.2,
     "hinh_thanh_tu": [
-      "Xã Nội Thôn (Hà Quảng)",
-      "Xã Cải Viên (Hà Quảng)",
-      "Xã Tổng Cọt (Hà Quảng)"
+      "Xã Nội Thôn (thuộc huyện Hà Quảng cũ)",
+      "Xã Cải Viên (thuộc huyện Hà Quảng cũ)",
+      "Xã Tổng Cọt (thuộc huyện Hà Quảng cũ)"
     ],
     "lat": 22.97,
     "lon": 106.33,
@@ -862,9 +862,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 10997,
     "mat_do_nguoi_km2": 98.0,
     "hinh_thanh_tu": [
-      "Xã Hồng Sỹ (Hà Quảng)",
-      "Xã Ngọc Đào (Hà Quảng)",
-      "Xã Mã Ba (Hà Quảng)"
+      "Xã Hồng Sỹ (thuộc huyện Hà Quảng cũ)",
+      "Xã Ngọc Đào (thuộc huyện Hà Quảng cũ)",
+      "Xã Mã Ba (thuộc huyện Hà Quảng cũ)"
     ],
     "lat": 22.88,
     "lon": 106.33,
@@ -901,9 +901,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 10805,
     "mat_do_nguoi_km2": 144.1,
     "hinh_thanh_tu": [
-      "Xã Cao Chương (Trùng Khánh)",
-      "Thị trấn Trà Lĩnh (Trùng Khánh)",
-      "Xã Quốc Toàn (Quảng Hoà)"
+      "Xã Cao Chương (thuộc huyện Trùng Khánh cũ)",
+      "Thị trấn Trà Lĩnh (thuộc huyện Trùng Khánh cũ)",
+      "Xã Quốc Toàn (thuộc huyện Quảng Hoà cũ)"
     ],
     "lat": 22.82861,
     "lon": 106.32361,
@@ -940,8 +940,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 6918,
     "mat_do_nguoi_km2": 73.9,
     "hinh_thanh_tu": [
-      "Xã Quang Vinh (Trùng Khánh)",
-      "Xã Quang Hán (Trùng Khánh)"
+      "Xã Quang Vinh (thuộc huyện Trùng Khánh cũ)",
+      "Xã Quang Hán (thuộc huyện Trùng Khánh cũ)"
     ],
     "lat": 22.8,
     "lon": 106.45,
@@ -978,9 +978,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 5975,
     "mat_do_nguoi_km2": 72.3,
     "hinh_thanh_tu": [
-      "Xã Tri Phương (Trùng Khánh)",
-      "Xã Xuân Nội (Trùng Khánh)",
-      "Xã Quang Trung (Trùng Khánh)"
+      "Xã Tri Phương (thuộc huyện Trùng Khánh cũ)",
+      "Xã Xuân Nội (thuộc huyện Trùng Khánh cũ)",
+      "Xã Quang Trung (thuộc huyện Trùng Khánh cũ)"
     ],
     "lat": 22.88,
     "lon": 106.58,
@@ -1017,10 +1017,10 @@ export const SEED_DATA = [
     "dan_so_nguoi": 17849,
     "mat_do_nguoi_km2": 142.2,
     "hinh_thanh_tu": [
-      "Xã Đức Hồng (Trùng Khánh)",
-      "Xã Lăng Hiếu (Trùng Khánh)",
-      "Xã Khâm Thành (Trùng Khánh)",
-      "Thị trấn Trùng Khánh (Trùng Khánh)"
+      "Xã Đức Hồng (thuộc huyện Trùng Khánh cũ)",
+      "Xã Lăng Hiếu (thuộc huyện Trùng Khánh cũ)",
+      "Xã Khâm Thành (thuộc huyện Trùng Khánh cũ)",
+      "Thị trấn Trùng Khánh (thuộc huyện Trùng Khánh cũ)"
     ],
     "lat": 22.83417,
     "lon": 106.525,
@@ -1057,10 +1057,10 @@ export const SEED_DATA = [
     "dan_so_nguoi": 10778,
     "mat_do_nguoi_km2": 94.7,
     "hinh_thanh_tu": [
-      "Xã Ngọc Côn (Trùng Khánh)",
-      "Xã Ngọc Khê (Trùng Khánh)",
-      "Xã Phong Nặm (Trùng Khánh)",
-      "Xã Đình Phong (Trùng Khánh)"
+      "Xã Ngọc Côn (thuộc huyện Trùng Khánh cũ)",
+      "Xã Ngọc Khê (thuộc huyện Trùng Khánh cũ)",
+      "Xã Phong Nặm (thuộc huyện Trùng Khánh cũ)",
+      "Xã Đình Phong (thuộc huyện Trùng Khánh cũ)"
     ],
     "lat": 22.88,
     "lon": 106.6,
@@ -1097,9 +1097,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 12281,
     "mat_do_nguoi_km2": 107.1,
     "hinh_thanh_tu": [
-      "Xã Chí Viễn (Trùng Khánh)",
-      "Xã Phong Châu (Trùng Khánh)",
-      "Xã Đàm Thuỷ (Trùng Khánh)"
+      "Xã Chí Viễn (thuộc huyện Trùng Khánh cũ)",
+      "Xã Phong Châu (thuộc huyện Trùng Khánh cũ)",
+      "Xã Đàm Thuỷ (thuộc huyện Trùng Khánh cũ)"
     ],
     "lat": 22.8564,
     "lon": 106.7247,
@@ -1136,9 +1136,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 12536,
     "mat_do_nguoi_km2": 109.5,
     "hinh_thanh_tu": [
-      "Xã Trung Phúc (Trùng Khánh)",
-      "Xã Cao Thăng (Trùng Khánh)",
-      "Xã Đoài Dương (Trùng Khánh)"
+      "Xã Trung Phúc (thuộc huyện Trùng Khánh cũ)",
+      "Xã Cao Thăng (thuộc huyện Trùng Khánh cũ)",
+      "Xã Đoài Dương (thuộc huyện Trùng Khánh cũ)"
     ],
     "lat": 22.78,
     "lon": 106.5,
@@ -1175,9 +1175,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 5966,
     "mat_do_nguoi_km2": 58.4,
     "hinh_thanh_tu": [
-      "Xã Minh Long (Hạ Lang)",
-      "Xã Đồng Loan (Hạ Lang)",
-      "Xã Lý Quốc (Hạ Lang)"
+      "Xã Minh Long (thuộc huyện Hạ Lang cũ)",
+      "Xã Đồng Loan (thuộc huyện Hạ Lang cũ)",
+      "Xã Lý Quốc (thuộc huyện Hạ Lang cũ)"
     ],
     "lat": 22.72,
     "lon": 106.78,
@@ -1214,9 +1214,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 5768,
     "mat_do_nguoi_km2": 44.3,
     "hinh_thanh_tu": [
-      "Xã Đức Quang (Hạ Lang)",
-      "Xã Thắng Lợi (Hạ Lang)",
-      "Xã Quang Long (Hạ Lang)"
+      "Xã Đức Quang (thuộc huyện Hạ Lang cũ)",
+      "Xã Thắng Lợi (thuộc huyện Hạ Lang cũ)",
+      "Xã Quang Long (thuộc huyện Hạ Lang cũ)"
     ],
     "lat": 22.66,
     "lon": 106.79,
@@ -1253,9 +1253,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 8091,
     "mat_do_nguoi_km2": 99.7,
     "hinh_thanh_tu": [
-      "Xã Thống Nhất (Hạ Lang)",
-      "Xã Thị Hoa (Hạ Lang)",
-      "Thị trấn Thanh Nhật (Hạ Lang)"
+      "Xã Thống Nhất (thuộc huyện Hạ Lang cũ)",
+      "Xã Thị Hoa (thuộc huyện Hạ Lang cũ)",
+      "Thị trấn Thanh Nhật (thuộc huyện Hạ Lang cũ)"
     ],
     "lat": 22.68833,
     "lon": 106.67194,
@@ -1292,10 +1292,10 @@ export const SEED_DATA = [
     "dan_so_nguoi": 6920,
     "mat_do_nguoi_km2": 48.4,
     "hinh_thanh_tu": [
-      "Xã Cô Ngân (Hạ Lang)",
-      "Xã An Lạc (Hạ Lang)",
-      "Xã Kim Loan (Hạ Lang)",
-      "Xã Vinh Quý (Hạ Lang)"
+      "Xã Cô Ngân (thuộc huyện Hạ Lang cũ)",
+      "Xã An Lạc (thuộc huyện Hạ Lang cũ)",
+      "Xã Kim Loan (thuộc huyện Hạ Lang cũ)",
+      "Xã Vinh Quý (thuộc huyện Hạ Lang cũ)"
     ],
     "lat": 22.75,
     "lon": 106.82,
@@ -1332,10 +1332,10 @@ export const SEED_DATA = [
     "dan_so_nguoi": 16689,
     "mat_do_nguoi_km2": 130.3,
     "hinh_thanh_tu": [
-      "Xã Phi Hải (Quảng Hoà)",
-      "Xã Phúc Sen (Quảng Hoà)",
-      "Xã Chí Thảo (Quảng Hoà)",
-      "Thị trấn Quảng Uyên (Quảng Hoà)"
+      "Xã Phi Hải (thuộc huyện Quảng Hoà cũ)",
+      "Xã Phúc Sen (thuộc huyện Quảng Hoà cũ)",
+      "Xã Chí Thảo (thuộc huyện Quảng Hoà cũ)",
+      "Thị trấn Quảng Uyên (thuộc huyện Quảng Hoà cũ)"
     ],
     "lat": 22.7,
     "lon": 106.38,
@@ -1372,9 +1372,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 8400,
     "mat_do_nguoi_km2": 82.2,
     "hinh_thanh_tu": [
-      "Xã Quảng Hưng (Quảng Hoà)",
-      "Xã Cai Bộ (Quảng Hoà)",
-      "Xã Độc Lập (Quảng Hoà)"
+      "Xã Quảng Hưng (thuộc huyện Quảng Hoà cũ)",
+      "Xã Cai Bộ (thuộc huyện Quảng Hoà cũ)",
+      "Xã Độc Lập (thuộc huyện Quảng Hoà cũ)"
     ],
     "lat": 22.8,
     "lon": 106.42,
@@ -1411,9 +1411,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 15009,
     "mat_do_nguoi_km2": 118.4,
     "hinh_thanh_tu": [
-      "Xã Ngọc Động (Quảng Hoà)",
-      "Xã Tự Do (Quảng Hoà)",
-      "Xã Hạnh Phúc (Quảng Hoà)"
+      "Xã Ngọc Động (thuộc huyện Quảng Hoà cũ)",
+      "Xã Tự Do (thuộc huyện Quảng Hoà cũ)",
+      "Xã Hạnh Phúc (thuộc huyện Quảng Hoà cũ)"
     ],
     "lat": 22.83,
     "lon": 106.48,
@@ -1450,9 +1450,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 10253,
     "mat_do_nguoi_km2": 86.7,
     "hinh_thanh_tu": [
-      "Xã Hồng Quang (Quảng Hoà)",
-      "Xã Cách Linh (Quảng Hoà)",
-      "Xã Bế Văn Đàn (Quảng Hoà)"
+      "Xã Hồng Quang (thuộc huyện Quảng Hoà cũ)",
+      "Xã Cách Linh (thuộc huyện Quảng Hoà cũ)",
+      "Xã Bế Văn Đàn (thuộc huyện Quảng Hoà cũ)"
     ],
     "lat": 22.68,
     "lon": 106.42,
@@ -1489,10 +1489,10 @@ export const SEED_DATA = [
     "dan_so_nguoi": 14339,
     "mat_do_nguoi_km2": 116.9,
     "hinh_thanh_tu": [
-      "Xã Mỹ Hưng (Quảng Hoà)",
-      "Xã Đại Sơn (Quảng Hoà)",
-      "Thị trấn Tà Lùng (Quảng Hoà)",
-      "Thị trấn Hoà Thuận (Quảng Hoà)"
+      "Xã Mỹ Hưng (thuộc huyện Quảng Hoà cũ)",
+      "Xã Đại Sơn (thuộc huyện Quảng Hoà cũ)",
+      "Thị trấn Tà Lùng (thuộc huyện Quảng Hoà cũ)",
+      "Thị trấn Hoà Thuận (thuộc huyện Quảng Hoà cũ)"
     ],
     "lat": 22.48111,
     "lon": 106.57639,
@@ -1529,9 +1529,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 20329,
     "mat_do_nguoi_km2": 209.5,
     "hinh_thanh_tu": [
-      "Xã Đại Tiến (Hoà An)",
-      "Xã Hồng Việt (Hoà An)",
-      "Thị trấn Nước Hai (Hoà An)"
+      "Xã Đại Tiến (thuộc huyện Hoà An cũ)",
+      "Xã Hồng Việt (thuộc huyện Hoà An cũ)",
+      "Thị trấn Nước Hai (thuộc huyện Hoà An cũ)"
     ],
     "lat": 22.75,
     "lon": 106.22,
@@ -1568,9 +1568,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 16310,
     "mat_do_nguoi_km2": 136.3,
     "hinh_thanh_tu": [
-      "Xã Đức Long (Hoà An)",
-      "Xã Dân Chủ (Hoà An)",
-      "Xã Nam Tuấn (Hoà An)"
+      "Xã Đức Long (thuộc huyện Hoà An cũ)",
+      "Xã Dân Chủ (thuộc huyện Hoà An cũ)",
+      "Xã Nam Tuấn (thuộc huyện Hoà An cũ)"
     ],
     "lat": 22.68,
     "lon": 106.05,
@@ -1607,9 +1607,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 9349,
     "mat_do_nguoi_km2": 63.7,
     "hinh_thanh_tu": [
-      "Xã Quang Trung (Hoà An)",
-      "Xã Ngũ Lão (Hoà An)",
-      "Xã Nguyễn Huệ (Hoà An)"
+      "Xã Quang Trung (thuộc huyện Hoà An cũ)",
+      "Xã Ngũ Lão (thuộc huyện Hoà An cũ)",
+      "Xã Nguyễn Huệ (thuộc huyện Hoà An cũ)"
     ],
     "lat": 22.58,
     "lon": 106.18,
@@ -1646,9 +1646,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 4808,
     "mat_do_nguoi_km2": 34.0,
     "hinh_thanh_tu": [
-      "Xã Bình Dương (Hoà An)",
-      "Xã Bạch Đằng (Hoà An)",
-      "Xã Thịnh Vượng (Nguyên Bình)"
+      "Xã Bình Dương (thuộc huyện Hoà An cũ)",
+      "Xã Bạch Đằng (thuộc huyện Hoà An cũ)",
+      "Xã Thịnh Vượng (thuộc huyện Nguyên Bình cũ)"
     ],
     "lat": 22.58,
     "lon": 106.03,
@@ -1685,9 +1685,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 9278,
     "mat_do_nguoi_km2": 93.0,
     "hinh_thanh_tu": [
-      "Xã Thể Dục (Nguyên Bình)",
-      "Xã Vũ Minh (Nguyên Bình)",
-      "Thị trấn Nguyên Bình (Nguyên Bình)"
+      "Xã Thể Dục (thuộc huyện Nguyên Bình cũ)",
+      "Xã Vũ Minh (thuộc huyện Nguyên Bình cũ)",
+      "Thị trấn Nguyên Bình (thuộc huyện Nguyên Bình cũ)"
     ],
     "lat": 22.65083,
     "lon": 105.96194,
@@ -1724,9 +1724,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 5850,
     "mat_do_nguoi_km2": 67.4,
     "hinh_thanh_tu": [
-      "Xã Triệu Nguyên (Nguyên Bình)",
-      "Xã Vũ Nông (Nguyên Bình)",
-      "Thị trấn Tĩnh Túc (Nguyên Bình)"
+      "Xã Triệu Nguyên (thuộc huyện Nguyên Bình cũ)",
+      "Xã Vũ Nông (thuộc huyện Nguyên Bình cũ)",
+      "Thị trấn Tĩnh Túc (thuộc huyện Nguyên Bình cũ)"
     ],
     "lat": 22.65,
     "lon": 105.88917,
@@ -1763,8 +1763,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 4684,
     "mat_do_nguoi_km2": 42.6,
     "hinh_thanh_tu": [
-      "Xã Yên Lạc (Nguyên Bình)",
-      "Xã Ca Thành (Nguyên Bình)"
+      "Xã Yên Lạc (thuộc huyện Nguyên Bình cũ)",
+      "Xã Ca Thành (thuộc huyện Nguyên Bình cũ)"
     ],
     "lat": 22.68,
     "lon": 105.75,
@@ -1801,8 +1801,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 8182,
     "mat_do_nguoi_km2": 76.7,
     "hinh_thanh_tu": [
-      "Xã Minh Tâm (Nguyên Bình)",
-      "Xã Trương Lương (Hoà An)"
+      "Xã Minh Tâm (thuộc huyện Nguyên Bình cũ)",
+      "Xã Trương Lương (thuộc huyện Hoà An cũ)"
     ],
     "lat": 22.62,
     "lon": 106.08,
@@ -1839,8 +1839,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 6647,
     "mat_do_nguoi_km2": 48.1,
     "hinh_thanh_tu": [
-      "Xã Mai Long (Nguyên Bình)",
-      "Xã Phan Thanh (Nguyên Bình)"
+      "Xã Mai Long (thuộc huyện Nguyên Bình cũ)",
+      "Xã Phan Thanh (thuộc huyện Nguyên Bình cũ)"
     ],
     "lat": 22.58,
     "lon": 105.7,
@@ -1877,9 +1877,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 5864,
     "mat_do_nguoi_km2": 36.2,
     "hinh_thanh_tu": [
-      "Xã Hoa Thám (Nguyên Bình)",
-      "Xã Hưng Đạo (Nguyên Bình)",
-      "Xã Tam Kim (Nguyên Bình)"
+      "Xã Hoa Thám (thuộc huyện Nguyên Bình cũ)",
+      "Xã Hưng Đạo (thuộc huyện Nguyên Bình cũ)",
+      "Xã Tam Kim (thuộc huyện Nguyên Bình cũ)"
     ],
     "lat": 22.58,
     "lon": 106.05,
@@ -1916,8 +1916,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 5138,
     "mat_do_nguoi_km2": 36.5,
     "hinh_thanh_tu": [
-      "Xã Quang Thành (Nguyên Bình)",
-      "Xã Thành Công (Nguyên Bình)"
+      "Xã Quang Thành (thuộc huyện Nguyên Bình cũ)",
+      "Xã Thành Công (thuộc huyện Nguyên Bình cũ)"
     ],
     "lat": 22.6,
     "lon": 105.8,
@@ -1954,9 +1954,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 9099,
     "mat_do_nguoi_km2": 72.6,
     "hinh_thanh_tu": [
-      "Xã Đức Xuân (Thạch An)",
-      "Xã Trọng Con (Thạch An)",
-      "Thị trấn Đông Khê (Thạch An)"
+      "Xã Đức Xuân (thuộc huyện Thạch An cũ)",
+      "Xã Trọng Con (thuộc huyện Thạch An cũ)",
+      "Thị trấn Đông Khê (thuộc huyện Thạch An cũ)"
     ],
     "lat": 22.43139,
     "lon": 106.4325,
@@ -1993,8 +1993,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 4513,
     "mat_do_nguoi_km2": 34.1,
     "hinh_thanh_tu": [
-      "Xã Đức Thông (Thạch An)",
-      "Xã Canh Tân (Thạch An)"
+      "Xã Đức Thông (thuộc huyện Thạch An cũ)",
+      "Xã Canh Tân (thuộc huyện Thạch An cũ)"
     ],
     "lat": 22.505,
     "lon": 106.185,
@@ -2031,9 +2031,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 6056,
     "mat_do_nguoi_km2": 54.0,
     "hinh_thanh_tu": [
-      "Xã Thái Cường (Thạch An)",
-      "Xã Kim Đồng (Thạch An)",
-      "Xã Hồng Nam (Hoà An)"
+      "Xã Thái Cường (thuộc huyện Thạch An cũ)",
+      "Xã Kim Đồng (thuộc huyện Thạch An cũ)",
+      "Xã Hồng Nam (thuộc huyện Hoà An cũ)"
     ],
     "lat": 22.475,
     "lon": 106.3,
@@ -2070,8 +2070,8 @@ export const SEED_DATA = [
     "dan_so_nguoi": 4437,
     "mat_do_nguoi_km2": 25.6,
     "hinh_thanh_tu": [
-      "Xã Quang Trọng (Thạch An)",
-      "Xã Minh Khai (Thạch An)"
+      "Xã Quang Trọng (thuộc huyện Thạch An cũ)",
+      "Xã Minh Khai (thuộc huyện Thạch An cũ)"
     ],
     "lat": 22.3,
     "lon": 106.4,
@@ -2108,9 +2108,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 7589,
     "mat_do_nguoi_km2": 66.7,
     "hinh_thanh_tu": [
-      "Xã Vân Trình (Thạch An)",
-      "Xã Lê Lai (Thạch An)",
-      "Xã Tiên Thành (Quảng Hoà)"
+      "Xã Vân Trình (thuộc huyện Thạch An cũ)",
+      "Xã Lê Lai (thuộc huyện Thạch An cũ)",
+      "Xã Tiên Thành (thuộc huyện Quảng Hoà cũ)"
     ],
     "lat": 22.57,
     "lon": 106.47,
@@ -2147,9 +2147,9 @@ export const SEED_DATA = [
     "dan_so_nguoi": 5236,
     "mat_do_nguoi_km2": 49.0,
     "hinh_thanh_tu": [
-      "Xã Thuỵ Hùng (Thạch An)",
-      "Xã Lê Lợi (Thạch An)",
-      "Xã Đức Long (Thạch An)"
+      "Xã Thuỵ Hùng (thuộc huyện Thạch An cũ)",
+      "Xã Lê Lợi (thuộc huyện Thạch An cũ)",
+      "Xã Đức Long (thuộc huyện Thạch An cũ)"
     ],
     "lat": 22.305,
     "lon": 106.475,
