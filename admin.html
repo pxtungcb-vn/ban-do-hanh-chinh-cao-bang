@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quản trị dữ liệu — Bản đồ hành chính số Cao Bằng</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  :root{ --red:#c8102e; --dark:#1a2733; --blue:#0b5394; --bg:#f3f5f7; }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:#222;}
+  header{
+    background:linear-gradient(135deg,var(--blue),var(--dark));color:#fff;padding:16px 22px;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+  header h1{font-size:17px;margin:0;}
+  header .sub{font-size:11.5px;opacity:.8;margin-top:2px;}
+  #userBox{display:flex;align-items:center;gap:10px;font-size:13px;}
+  #userBox img{width:30px;height:30px;border-radius:50%;}
+  button, .btn{
+    cursor:pointer;border:none;border-radius:8px;padding:9px 16px;font-size:13.5px;font-weight:600;
+  }
+  .btn-primary{background:var(--red);color:#fff;}
+  .btn-secondary{background:#e8edf2;color:#223;}
+  .btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);}
+  #loginScreen{
+    max-width:420px;margin:12vh auto;background:#fff;border-radius:16px;padding:36px 30px;
+    box-shadow:0 10px 40px rgba(0,0,0,.08);text-align:center;
+  }
+  #loginScreen h2{margin-top:0;font-size:19px;}
+  #loginScreen p{color:#667;font-size:13.5px;}
+  #noAccessScreen{display:none;max-width:460px;margin:14vh auto;text-align:center;color:#667;font-size:14px;}
+  main{display:none;max-width:1100px;margin:0 auto;padding:22px;}
+  .layout{display:grid;grid-template-columns:260px 1fr;gap:20px;}
+  @media (max-width:860px){ .layout{grid-template-columns:1fr;} }
+  .sidebar{background:#fff;border-radius:12px;padding:14px;height:fit-content;box-shadow:0 1px 6px rgba(0,0,0,.06);}
+  .sidebar h3{font-size:12px;text-transform:uppercase;color:#789;margin:4px 0 10px;letter-spacing:.5px;}
+  .tab-btn{
+    display:block;width:100%;text-align:left;background:none;border:none;padding:10px 12px;border-radius:8px;
+    font-size:13.5px;color:#334;margin-bottom:4px;
+  }
+  .tab-btn.active{background:var(--red);color:#fff;}
+  #xaSelect{width:100%;padding:9px;border-radius:8px;border:1px solid #dde3e8;margin-bottom:10px;font-size:13.5px;}
+  .card{background:#fff;border-radius:12px;padding:20px 24px;box-shadow:0 1px 6px rgba(0,0,0,.06);margin-bottom:18px;}
+  .card h3{font-size:14.5px;margin:0 0 14px;color:var(--dark);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  label{font-size:12px;color:#667;font-weight:600;display:block;margin-bottom:4px;}
+  input[type=text], input[type=number], input[type=tel], textarea, select{
+    width:100%;padding:9px 10px;border-radius:8px;border:1px solid #dde3e8;font-size:13.5px;margin-bottom:12px;font-family:inherit;
+  }
+  textarea{resize:vertical;min-height:70px;}
+  .leader-block{border:1px solid #e7e9ec;border-radius:10px;padding:14px;margin-bottom:12px;background:#fafbfc;}
+  .leader-block .lh-title{font-size:11.5px;font-weight:700;color:var(--red);text-transform:uppercase;margin-bottom:8px;}
+  .chk{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#556;margin:-4px 0 10px;}
+  #miniMap{height:220px;border-radius:10px;margin-bottom:10px;}
+  .row-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:4px;}
+  .msg{font-size:12.5px;padding:8px 12px;border-radius:8px;margin-bottom:12px;display:none;}
+  .msg.ok{background:#e7f7ec;color:#1a7a3a;display:block;}
+  .msg.err{background:#fdecec;color:#b3261e;display:block;}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #eee;}
+  th{color:#789;font-size:11px;text-transform:uppercase;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:11px;font-weight:600;}
+  .pill.admin{background:#fdecec;color:#b3261e;}
+  .pill.bien_tap{background:#e8f0fb;color:#0b5394;}
+  .small-btn{background:#eef1f4;border-radius:6px;padding:5px 10px;font-size:11.5px;}
+  .danger{color:#b3261e;}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Quản trị dữ liệu bản đồ hành chính số</h1>
+    <div class="sub">Tỉnh Cao Bằng — 56 xã, phường</div>
+  </div>
+  <div id="userBox"></div>
+</header>
+
+<div id="loginScreen">
+  <h2>Đăng nhập quản trị</h2>
+  <p>Dùng tài khoản Google đã được cấp quyền để chỉnh sửa thông tin xã/phường.</p>
+  <button class="btn-primary" id="btnLogin">Đăng nhập với Google</button>
+  <div class="msg err" id="loginErr"></div>
+</div>
+
+<div id="noAccessScreen">
+  <h2>Tài khoản chưa được cấp quyền</h2>
+  <p>Email <b id="noAccessEmail"></b> chưa được gán quyền chỉnh sửa. Vui lòng liên hệ quản trị viên hệ thống để được cấp quyền.</p>
+  <button class="btn-secondary" id="btnLogoutNoAccess">Đăng xuất</button>
+</div>
+
+<main id="mainApp">
+  <div class="layout">
+    <div class="sidebar">
+      <h3>Xã / phường</h3>
+      <select id="xaSelect"></select>
+      <div id="adminTabs" style="display:none;margin-top:14px;">
+        <h3>Quản trị hệ thống</h3>
+        <button class="tab-btn" id="tabUsers">Quản lý người dùng</button>
+        <button class="tab-btn" id="tabSeed">Nhập dữ liệu mẫu ban đầu</button>
+      </div>
+    </div>
+
+    <div id="content">
+      <!-- form chỉnh sửa xã sẽ render ở đây -->
+    </div>
+  </div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, collection, getDocs, deleteDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+import { FIREBASE_CONFIG } from "./firebase-config.js";
+import { SEED_DATA } from "./seed-data.js";
+
+const app = initializeApp(FIREBASE_CONFIG);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+let currentUser = null;
+let currentRole = null; // { vai_tro: 'admin'|'bien_tap', xa_id, ten }
+let allXa = [];
+
+document.getElementById('btnLogin').onclick = async ()=>{
+  try{
+    await signInWithPopup(auth, provider);
+  }catch(e){
+    document.getElementById('loginErr').textContent = 'Đăng nhập thất bại: ' + e.message;
+    document.getElementById('loginErr').style.display = 'block';
+  }
+};
+document.getElementById('btnLogoutNoAccess').onclick = ()=> signOut(auth);
+
+onAuthStateChanged(auth, async (user)=>{
+  if(!user){
+    currentUser = null; currentRole = null;
+    show('login');
+    return;
+  }
+  currentUser = user;
+  const email = (user.email||'').toLowerCase();
+  let roleSnap;
+  try{
+    roleSnap = await getDoc(doc(db, 'bdhc_phan_quyen', email));
+  }catch(e){
+    console.error(e);
+  }
+  if(!roleSnap || !roleSnap.exists()){
+    document.getElementById('noAccessEmail').textContent = email;
+    show('noaccess');
+    return;
+  }
+  currentRole = roleSnap.data();
+  renderUserBox(user);
+  show('main');
+  await loadXaList();
+  initTabs();
+});
+
+function show(which){
+  document.getElementById('loginScreen').style.display = which==='login' ? 'block':'none';
+  document.getElementById('noAccessScreen').style.display = which==='noaccess' ? 'block':'none';
+  document.getElementById('mainApp').style.display = which==='main' ? 'block':'none';
+}
+
+function renderUserBox(user){
+  document.getElementById('userBox').innerHTML = `
+    <img src="${user.photoURL||''}" onerror="this.style.display='none'">
+    <div>
+      <div>${user.displayName||user.email}</div>
+      <div style="opacity:.75;font-size:11px;">${currentRole.vai_tro==='admin' ? 'Quản trị viên' : 'Biên tập — ' + (currentRole.ten||currentRole.xa_id)}</div>
+    </div>
+    <button class="btn-ghost" id="btnLogout">Đăng xuất</button>
+  `;
+  document.getElementById('btnLogout').onclick = ()=> signOut(auth);
+}
+
+async function loadXaList(){
+  let list = [];
+  try{
+    const snap = await getDocs(collection(db,'bdhc_don_vi'));
+    snap.forEach(d=>list.push(d.data()));
+  }catch(e){ console.warn(e); }
+  if(list.length===0) list = SEED_DATA;
+  allXa = list.sort((a,b)=> a.ten.localeCompare(b.ten,'vi'));
+
+  const sel = document.getElementById('xaSelect');
+  sel.style.display = 'block';
+  if(currentRole.vai_tro==='admin'){
+    sel.innerHTML = allXa.map(x=>`<option value="${x.id}">${x.ten}</option>`).join('');
+    document.getElementById('adminTabs').style.display='block';
+  } else {
+    const mine = allXa.find(x=>x.id===currentRole.xa_id);
+    sel.innerHTML = mine ? `<option value="${mine.id}">${mine.ten}</option>` : '<option>— Không tìm thấy đơn vị —</option>';
+    sel.disabled = true;
+  }
+  sel.onchange = ()=> renderEditForm(sel.value);
+  if(sel.value) renderEditForm(sel.value);
+}
+
+function tienthanToText(arr){ return (arr||[]).join('\n'); }
+function textToTienthan(txt){ return txt.split('\n').map(s=>s.trim()).filter(Boolean); }
+
+function leaderFields(prefix, data, label){
+  const d = data || {};
+  return `
+  <div class="leader-block">
+    <div class="lh-title">${label}</div>
+    <label>Họ và tên</label>
+    <input type="text" id="${prefix}_hoten" value="${d.ho_ten||''}" />
+    <label>Số điện thoại</label>
+    <input type="tel" id="${prefix}_dt" value="${d.dien_thoai||''}" />
+    <div class="chk">
+      <input type="checkbox" id="${prefix}_kiem" ${d.kiem_chu_tich_hdnd?'checked':''} />
+      <label style="margin:0;" for="${prefix}_kiem">Kiêm Chủ tịch HĐND</label>
+    </div>
+  </div>`;
+}
+
+function renderEditForm(xaId){
+  const x = allXa.find(a=>a.id===xaId);
+  if(!x){ document.getElementById('content').innerHTML = '<div class="card">Không tìm thấy dữ liệu.</div>'; return; }
+  const l = x.lanh_dao || {};
+  document.getElementById('content').innerHTML = `
+    <div class="card">
+      <h3>Thông tin chung — ${x.ten}</h3>
+      <div class="msg" id="saveMsg"></div>
+      <div class="grid2">
+        <div>
+          <label>Diện tích (km²)</label>
+          <input type="number" step="0.01" id="f_dt" value="${x.dien_tich_km2}" />
+        </div>
+        <div>
+          <label>Dân số (người)</label>
+          <input type="number" id="f_ds" value="${x.dan_so_nguoi}" />
+        </div>
+      </div>
+      <label>Mã hành chính</label>
+      <input type="text" id="f_mahc" value="${x.ma_hanh_chinh}" />
+      <label>Hình thành từ (mỗi dòng một đơn vị cũ)</label>
+      <textarea id="f_tienthan">${tienthanToText(x.hinh_thanh_tu)}</textarea>
+    </div>
+
+    <div class="card">
+      <h3>Vị trí trên bản đồ</h3>
+      <div class="grid2">
+        <div><label>Vĩ độ (lat)</label><input type="number" step="0.00001" id="f_lat" value="${x.lat}" /></div>
+        <div><label>Kinh độ (lon)</label><input type="number" step="0.00001" id="f_lon" value="${x.lon}" /></div>
+      </div>
+      <div id="miniMap"></div>
+      <div style="font-size:11.5px;color:#889;">Nhấn vào bản đồ để đặt lại vị trí chấm đỏ.</div>
+    </div>
+
+    <div class="card">
+      <h3>Lãnh đạo</h3>
+      ${leaderFields('ld1', l.bi_thu, 'Lãnh đạo 1 — Bí thư Đảng uỷ')}
+      ${leaderFields('ld2', l.pbt_chu_tich_ubnd, 'Lãnh đạo 2 — Phó Bí thư, Chủ tịch UBND')}
+      ${leaderFields('ld3', l.pbt_thuong_truc, 'Lãnh đạo 3 — Phó Bí thư Thường trực Đảng uỷ')}
+      ${leaderFields('ld4', l.chu_tich_hdnd_rieng, 'Lãnh đạo 4 — Chủ tịch HĐND (nếu có)')}
+      <div class="row-actions">
+        <button class="btn-primary" id="btnSave">Lưu thay đổi</button>
+      </div>
+    </div>
+  `;
+
+  const map = L.map('miniMap').setView([x.lat, x.lon], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18}).addTo(map);
+  let marker = L.marker([x.lat, x.lon], {draggable:true}).addTo(map);
+  marker.on('dragend', ()=>{
+    const p = marker.getLatLng();
+    document.getElementById('f_lat').value = p.lat.toFixed(5);
+    document.getElementById('f_lon').value = p.lng.toFixed(5);
+  });
+  map.on('click', (e)=>{
+    marker.setLatLng(e.latlng);
+    document.getElementById('f_lat').value = e.latlng.lat.toFixed(5);
+    document.getElementById('f_lon').value = e.latlng.lng.toFixed(5);
+  });
+  setTimeout(()=> map.invalidateSize(), 150);
+
+  document.getElementById('btnSave').onclick = ()=> saveXa(x.id);
+}
+
+function readLeader(prefix){
+  const hoten = document.getElementById(prefix+'_hoten').value.trim();
+  if(!hoten) return null;
+  return {
+    ho_ten: hoten,
+    dien_thoai: document.getElementById(prefix+'_dt').value.trim() || null,
+    kiem_chu_tich_hdnd: document.getElementById(prefix+'_kiem').checked
+  };
+}
+
+async function saveXa(xaId){
+  const x = allXa.find(a=>a.id===xaId);
+  const dt = parseFloat(document.getElementById('f_dt').value) || 0;
+  const ds = parseInt(document.getElementById('f_ds').value) || 0;
+  const updated = {
+    ...x,
+    dien_tich_km2: dt,
+    dan_so_nguoi: ds,
+    mat_do_nguoi_km2: dt ? Math.round((ds/dt)*10)/10 : 0,
+    ma_hanh_chinh: document.getElementById('f_mahc').value.trim(),
+    hinh_thanh_tu: textToTienthan(document.getElementById('f_tienthan').value),
+    lat: parseFloat(document.getElementById('f_lat').value),
+    lon: parseFloat(document.getElementById('f_lon').value),
+    lanh_dao: {
+      bi_thu: readLeader('ld1'),
+      pbt_chu_tich_ubnd: readLeader('ld2'),
+      pbt_thuong_truc: readLeader('ld3'),
+      chu_tich_hdnd_rieng: readLeader('ld4'),
+    },
+    cap_nhat_luc: serverTimestamp(),
+    cap_nhat_boi: currentUser.email
+  };
+  const msg = document.getElementById('saveMsg');
+  try{
+    await setDoc(doc(db,'bdhc_don_vi',xaId), updated, { merge:true });
+    Object.assign(x, updated);
+    msg.textContent = 'Đã lưu thành công.'; msg.className='msg ok';
+  }catch(e){
+    msg.textContent = 'Lỗi khi lưu: ' + e.message; msg.className='msg err';
+  }
+}
+
+// ---------- Quản lý người dùng (chỉ admin) ----------
+function initTabs(){
+  if(currentRole.vai_tro !== 'admin') return;
+  document.getElementById('tabUsers').onclick = renderUsersTab;
+  document.getElementById('tabSeed').onclick = renderSeedTab;
+}
+
+async function renderUsersTab(){
+  document.getElementById('xaSelect').style.display='none';
+  let users = [];
+  const snap = await getDocs(collection(db,'bdhc_phan_quyen'));
+  snap.forEach(d=> users.push({ id:d.id, ...d.data() }));
+
+  const xaOptions = allXa.map(x=>`<option value="${x.id}">${x.ten}</option>`).join('');
+  document.getElementById('content').innerHTML = `
+    <div class="card">
+      <h3>Thêm / cập nhật người dùng</h3>
+      <div class="msg" id="userMsg"></div>
+      <label>Email Google</label>
+      <input type="text" id="u_email" placeholder="ten@gmail.com" />
+      <label>Họ tên hiển thị</label>
+      <input type="text" id="u_ten" placeholder="Nguyễn Văn A" />
+      <label>Vai trò</label>
+      <select id="u_vaitro">
+        <option value="bien_tap">Biên tập (chỉ 1 xã/phường)</option>
+        <option value="admin">Quản trị viên (toàn quyền)</option>
+      </select>
+      <div id="xaPickWrap">
+        <label>Xã / phường được phân công</label>
+        <select id="u_xaid">${xaOptions}</select>
+      </div>
+      <div class="row-actions">
+        <button class="btn-primary" id="btnAddUser">Lưu</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Danh sách người dùng đã cấp quyền</h3>
+      <table>
+        <thead><tr><th>Email</th><th>Tên</th><th>Vai trò</th><th>Xã/phường</th><th></th></tr></thead>
+        <tbody>
+          ${users.map(u=>`
+            <tr>
+              <td>${u.id}</td>
+              <td>${u.ten||''}</td>
+              <td><span class="pill ${u.vai_tro}">${u.vai_tro==='admin'?'Quản trị':'Biên tập'}</span></td>
+              <td>${u.xa_id ? (allXa.find(x=>x.id===u.xa_id)?.ten || u.xa_id) : '—'}</td>
+              <td><button class="small-btn danger" data-email="${u.id}">Xoá</button></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  document.getElementById('u_vaitro').onchange = (e)=>{
+    document.getElementById('xaPickWrap').style.display = e.target.value==='admin' ? 'none':'block';
+  };
+  document.getElementById('btnAddUser').onclick = async ()=>{
+    const email = document.getElementById('u_email').value.trim().toLowerCase();
+    const ten = document.getElementById('u_ten').value.trim();
+    const vaitro = document.getElementById('u_vaitro').value;
+    const xaid = document.getElementById('u_xaid').value;
+    const msg = document.getElementById('userMsg');
+    if(!email){ msg.textContent='Vui lòng nhập email.'; msg.className='msg err'; return; }
+    try{
+      await setDoc(doc(db,'bdhc_phan_quyen',email), {
+        ten, vai_tro: vaitro, xa_id: vaitro==='admin' ? null : xaid, cap_boi: currentUser.email
+      });
+      msg.textContent = 'Đã lưu quyền cho ' + email; msg.className='msg ok';
+      renderUsersTab();
+    }catch(e){
+      msg.textContent = 'Lỗi: ' + e.message; msg.className='msg err';
+    }
+  };
+  document.querySelectorAll('[data-email]').forEach(btn=>{
+    btn.onclick = async ()=>{
+      if(!confirm('Xoá quyền của ' + btn.dataset.email + '?')) return;
+      await deleteDoc(doc(db,'bdhc_phan_quyen',btn.dataset.email));
+      renderUsersTab();
+    };
+  });
+}
+
+async function renderSeedTab(){
+  document.getElementById('xaSelect').style.display='none';
+  document.getElementById('content').innerHTML = `
+    <div class="card">
+      <h3>Nhập dữ liệu mẫu ban đầu (56 xã/phường)</h3>
+      <p style="font-size:13px;color:#667;">
+        Thao tác này sẽ ghi đè toàn bộ 56 bản ghi trong collection <code>bdhc_don_vi</code> bằng dữ liệu gốc
+        (trích từ Nghị quyết 22/NQ-HĐND, danh sách lãnh đạo và Quyết định 19/2025/QĐ-TTg).
+        Toạ độ nhiều đơn vị mới là <b>ước lượng</b> — nên kiểm tra và chỉnh lại qua form từng xã sau khi nhập.
+      </p>
+      <div class="msg" id="seedMsg"></div>
+      <button class="btn-primary" id="btnSeed">Nhập / ghi đè dữ liệu mẫu</button>
+    </div>
+  `;
+  document.getElementById('btnSeed').onclick = async ()=>{
+    if(!confirm('Ghi đè toàn bộ dữ liệu 56 xã/phường bằng dữ liệu mẫu gốc?')) return;
+    const msg = document.getElementById('seedMsg');
+    msg.textContent = 'Đang nhập dữ liệu...'; msg.className='msg ok';
+    try{
+      for(const x of SEED_DATA){
+        await setDoc(doc(db,'bdhc_don_vi',x.id), x, { merge:false });
+      }
+      msg.textContent = 'Đã nhập xong ' + SEED_DATA.length + ' đơn vị.';
+      await loadXaList();
+    }catch(e){
+      msg.textContent = 'Lỗi: ' + e.message; msg.className='msg err';
+    }
+  };
+}
+</script>
+</body>
+</html>
