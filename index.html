@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0b1620" />
 <title>Bản đồ hành chính số tỉnh Cao Bằng</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
@@ -10,12 +11,13 @@
     --red:#c8102e; --dark:#1a2733; --blue:#0b5394;
   }
   *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;height:100%;font-family:"Segoe UI",Roboto,Arial,sans-serif;}
-  #map{position:absolute;inset:0;z-index:1;}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:"Segoe UI",Roboto,Arial,sans-serif;}
+  #map{position:fixed;inset:0;z-index:1;height:100svh;width:100vw;background:#dce6ee;}
+  .leaflet-control-attribution{font-size:9.5px;max-width:60vw;}
   .topbar{
     position:absolute;top:0;left:0;right:0;z-index:1000;
     background:linear-gradient(180deg, rgba(10,20,30,.92), rgba(10,20,30,.55) 85%, transparent);
-    color:#fff;padding:12px 16px 26px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 26px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
     pointer-events:none;
   }
   .topbar *{pointer-events:auto;}
@@ -33,13 +35,13 @@
   #searchResults div{padding:8px 12px;font-size:13px;cursor:pointer;color:#222;border-bottom:1px solid #eee;}
   #searchResults div:hover{background:#f2f2f2;}
   .legend-badge{
-    position:absolute;bottom:14px;left:14px;z-index:1000;background:rgba(255,255,255,.92);
+    position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:calc(14px + env(safe-area-inset-left));z-index:1000;background:rgba(255,255,255,.92);
     padding:8px 12px;border-radius:10px;font-size:11px;color:#333;box-shadow:0 2px 10px rgba(0,0,0,.2);
     display:flex;align-items:center;gap:8px;
   }
   .legend-dot{width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 1px var(--red);}
   .admin-link{
-    position:absolute;bottom:14px;right:14px;z-index:1000;
+    position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));right:calc(14px + env(safe-area-inset-right));z-index:1000;
     background:rgba(255,255,255,.9);color:#333;text-decoration:none;font-size:11px;
     padding:7px 12px;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.2);
   }
@@ -64,7 +66,7 @@
     position:absolute;top:14px;right:16px;background:rgba(255,255,255,.18);border:none;color:#fff;
     width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;
   }
-  .panel-body{padding:16px 20px 32px;}
+  .panel-body{padding:16px 20px calc(32px + env(safe-area-inset-bottom));}
   .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
   .stat-box{background:#f4f6f8;border-radius:10px;padding:10px 12px;}
   .stat-box .label{font-size:10.5px;color:#667;text-transform:uppercase;letter-spacing:.4px;}
@@ -131,12 +133,15 @@ import { SEED_DATA } from "./seed-data.js";
 const app = initializeApp(FIREBASE_CONFIG);
 const db = getFirestore(app);
 
-const map = L.map('map', { zoomControl:false, attributionControl:true }).setView([22.72, 106.1], 9);
+// Ranh giới ảnh bản đồ hành chính chính thức (đã hiệu chỉnh theo lưới kinh/vĩ độ in trên bản đồ gốc)
+const MAP_IMAGE_BOUNDS = [[22.203428, 105.256092], [23.158121, 106.859551]];
+const map = L.map('map', { zoomControl:false, attributionControl:true, minZoom:7, maxZoom:16 });
 L.control.zoom({ position:'bottomright' }).addTo(map);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 18,
-  attribution: '&copy; OpenStreetMap'
+L.imageOverlay('assets/map-overlay.jpg', MAP_IMAGE_BOUNDS, {
+  attribution: 'Bản đồ phương án sắp xếp ĐVHC cấp xã tỉnh Cao Bằng — UBND tỉnh Cao Bằng, 2025'
 }).addTo(map);
+map.fitBounds(MAP_IMAGE_BOUNDS);
+map.setMaxBounds(L.latLngBounds(MAP_IMAGE_BOUNDS).pad(0.15));
 
 const markers = {};
 let allData = [];
@@ -150,11 +155,10 @@ function leaderCard(roleLabel, ld){
   if(!ld || !ld.ho_ten){
     return `<div class="leader-card"><div><div class="ld-role">${roleLabel}</div><div class="empty-note">Chưa có thông tin</div></div></div>`;
   }
-  const kiem = ld.kiem_chu_tich_hdnd ? ' <span class="ld-sub">(kiêm Chủ tịch HĐND)</span>' : '';
   return `<div class="leader-card">
     <div>
       <div class="ld-role">${roleLabel}</div>
-      <div class="ld-name">${ld.ho_ten}${kiem}</div>
+      <div class="ld-name">${ld.ho_ten}</div>
     </div>
     ${fmtPhone(ld.dien_thoai)}
   </div>`;
@@ -174,12 +178,12 @@ function openPanel(d){
     <div class="section-title">Hình thành từ</div>
     <ul class="tienthan-list">${(d.hinh_thanh_tu||[]).map(x=>`<li>${x}</li>`).join('')}</ul>
     <div class="section-title">Lãnh đạo</div>
-    ${leaderCard('Lãnh đạo 1 — Bí thư Đảng uỷ', l.bi_thu)}
-    ${leaderCard('Lãnh đạo 2 — Phó Bí thư, Chủ tịch UBND', l.pbt_chu_tich_ubnd)}
-    ${leaderCard('Lãnh đạo 3 — Phó Bí thư Thường trực Đảng uỷ', l.pbt_thuong_truc)}
+    ${leaderCard('Bí thư Đảng uỷ' + (l.bi_thu && l.bi_thu.kiem_chu_tich_hdnd ? ', Chủ tịch HĐND' : ''), l.bi_thu)}
+    ${leaderCard('Phó Bí thư Thường trực Đảng uỷ', l.pbt_thuong_truc)}
+    ${leaderCard('Phó Bí thư Đảng uỷ, Chủ tịch UBND', l.pbt_chu_tich_ubnd)}
   `;
   if(l.chu_tich_hdnd_rieng && l.chu_tich_hdnd_rieng.ho_ten){
-    html += leaderCard('Lãnh đạo 4 — Chủ tịch HĐND', l.chu_tich_hdnd_rieng);
+    html += leaderCard('Chủ tịch HĐND', l.chu_tich_hdnd_rieng);
   }
   document.getElementById('pBody').innerHTML = html;
   document.getElementById('panel').classList.add('open');
