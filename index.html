@@ -22,8 +22,8 @@
     pointer-events:none;
   }
   .topbar *{pointer-events:auto;}
-  .topbar h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.3px;text-shadow:0 1px 3px rgba(0,0,0,.6);}
-  .topbar .sub{font-size:11px;opacity:.85;margin-top:2px;}
+  .topbar h1{font-size:21px;margin:0;font-weight:700;letter-spacing:.3px;text-shadow:0 1px 3px rgba(0,0,0,.6);}
+  .topbar .sub{font-size:14px;opacity:.9;margin-top:4px;}
   .search-wrap{margin-left:auto;position:relative;width:min(280px,46vw);}
   #searchBox{
     width:100%;padding:8px 12px;border-radius:20px;border:none;outline:none;
@@ -37,13 +37,13 @@
   #searchResults div:hover{background:#f2f2f2;}
   .legend-badge{
     position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:calc(14px + env(safe-area-inset-left));z-index:1000;background:rgba(255,255,255,.92);
-    padding:8px 12px;border-radius:10px;font-size:11px;color:#333;box-shadow:0 2px 10px rgba(0,0,0,.2);
-    display:flex;align-items:center;gap:8px;max-width:58vw;
+    padding:9px 13px;border-radius:10px;font-size:14.5px;line-height:1.35;color:#222;box-shadow:0 2px 10px rgba(0,0,0,.2);
+    display:flex;align-items:center;gap:8px;max-width:62vw;
   }
   .admin-link{
     position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));right:calc(14px + env(safe-area-inset-right));z-index:1000;
-    background:rgba(255,255,255,.9);color:#333;text-decoration:none;font-size:11px;
-    padding:7px 12px;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.2);
+    background:rgba(255,255,255,.9);color:#222;text-decoration:none;font-size:14.5px;font-weight:600;
+    padding:8px 14px;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.2);
   }
   /* Panel thông tin */
   #panelOverlay{
@@ -90,7 +90,10 @@
   .empty-note{font-size:12px;color:#999;font-style:italic;}
   .leaflet-popup-content{font-size:13px;}
   @media (max-width:480px){
-    .topbar h1{font-size:14px;}
+    .topbar h1{font-size:18px;}
+    .topbar .sub{font-size:13px;}
+    .legend-badge{font-size:13.5px;}
+    .admin-link{font-size:13.5px;}
     .search-wrap{width:100%;order:3;margin-left:0;}
   }
 </style>
@@ -171,7 +174,12 @@ L.control.zoom({ position:'bottomright' }).addTo(map);
 L.imageOverlay('assets/map-overlay.jpg', IMAGE_BOUNDS, {
   attribution: 'Bản đồ phương án sắp xếp ĐVHC cấp xã tỉnh Cao Bằng — UBND tỉnh Cao Bằng, 2025'
 }).addTo(map);
-map.fitBounds(IMAGE_BOUNDS);
+
+// Khung nhìn mặc định khi mở trang: phóng to vào khu vực trung tâm hành chính
+// tỉnh (ngôi sao trụ sở UBND tỉnh, các phường Thục Phán / Nùng Trí Cao / Tân Giang,
+// xã Nguyễn Huệ) để chữ hiển thị rõ ràng ngay khi mở, thay vì hiện cả tỉnh thu nhỏ.
+const DEFAULT_VIEW_BOUNDS = [pxToLatLng(1927, 795), pxToLatLng(2567, 1435)];
+map.fitBounds(DEFAULT_VIEW_BOUNDS);
 map.setMaxBounds(L.latLngBounds(IMAGE_BOUNDS).pad(0.15));
 
 const hotspots = {};
