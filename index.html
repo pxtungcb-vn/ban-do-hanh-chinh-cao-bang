@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Bản đồ hành chính số tỉnh Cao Bằng</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  :root{
+    --red:#c8102e; --dark:#1a2733; --blue:#0b5394;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;font-family:"Segoe UI",Roboto,Arial,sans-serif;}
+  #map{position:absolute;inset:0;z-index:1;}
+  .topbar{
+    position:absolute;top:0;left:0;right:0;z-index:1000;
+    background:linear-gradient(180deg, rgba(10,20,30,.92), rgba(10,20,30,.55) 85%, transparent);
+    color:#fff;padding:12px 16px 26px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    pointer-events:none;
+  }
+  .topbar *{pointer-events:auto;}
+  .topbar h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.3px;text-shadow:0 1px 3px rgba(0,0,0,.6);}
+  .topbar .sub{font-size:11px;opacity:.85;margin-top:2px;}
+  .search-wrap{margin-left:auto;position:relative;width:min(280px,46vw);}
+  #searchBox{
+    width:100%;padding:8px 12px;border-radius:20px;border:none;outline:none;
+    font-size:13px;background:rgba(255,255,255,.95);
+  }
+  #searchResults{
+    position:absolute;top:36px;left:0;right:0;background:#fff;border-radius:10px;
+    box-shadow:0 6px 20px rgba(0,0,0,.25);max-height:260px;overflow:auto;display:none;z-index:1001;
+  }
+  #searchResults div{padding:8px 12px;font-size:13px;cursor:pointer;color:#222;border-bottom:1px solid #eee;}
+  #searchResults div:hover{background:#f2f2f2;}
+  .legend-badge{
+    position:absolute;bottom:14px;left:14px;z-index:1000;background:rgba(255,255,255,.92);
+    padding:8px 12px;border-radius:10px;font-size:11px;color:#333;box-shadow:0 2px 10px rgba(0,0,0,.2);
+    display:flex;align-items:center;gap:8px;
+  }
+  .legend-dot{width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 1px var(--red);}
+  .admin-link{
+    position:absolute;bottom:14px;right:14px;z-index:1000;
+    background:rgba(255,255,255,.9);color:#333;text-decoration:none;font-size:11px;
+    padding:7px 12px;border-radius:20px;box-shadow:0 2px 10px rgba(0,0,0,.2);
+  }
+  /* Panel thông tin */
+  #panelOverlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:2000;display:none;
+  }
+  #panel{
+    position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:2001;
+    transform:translateX(100%);transition:transform .28s ease;box-shadow:-8px 0 30px rgba(0,0,0,.3);
+    overflow-y:auto;
+  }
+  #panel.open{transform:translateX(0);}
+  #panelOverlay.show{display:block;}
+  .panel-head{
+    background:linear-gradient(135deg,var(--blue),var(--dark));color:#fff;padding:20px 20px 16px;
+    position:sticky;top:0;z-index:2;
+  }
+  .panel-head .type{font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:1px;}
+  .panel-head h2{margin:2px 0 0;font-size:22px;}
+  .panel-close{
+    position:absolute;top:14px;right:16px;background:rgba(255,255,255,.18);border:none;color:#fff;
+    width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;
+  }
+  .panel-body{padding:16px 20px 32px;}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+  .stat-box{background:#f4f6f8;border-radius:10px;padding:10px 12px;}
+  .stat-box .label{font-size:10.5px;color:#667;text-transform:uppercase;letter-spacing:.4px;}
+  .stat-box .val{font-size:16px;font-weight:700;color:var(--dark);margin-top:2px;}
+  .section-title{font-size:12.5px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.5px;
+    margin:18px 0 8px;display:flex;align-items:center;gap:6px;}
+  .section-title::before{content:"";width:4px;height:14px;background:var(--red);border-radius:2px;display:inline-block;}
+  .tienthan-list{font-size:13px;color:#444;line-height:1.75;padding-left:18px;margin:0;}
+  .leader-card{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    padding:11px 12px;border:1px solid #e7e9ec;border-radius:10px;margin-bottom:8px;
+  }
+  .leader-card .ld-role{font-size:10.5px;color:var(--red);font-weight:700;text-transform:uppercase;}
+  .leader-card .ld-name{font-size:14.5px;font-weight:600;color:#222;margin-top:1px;}
+  .leader-card .ld-sub{font-size:11.5px;color:#777;margin-top:1px;}
+  .call-btn{
+    background:#e9f7ee;color:#1b8a3a;border-radius:20px;padding:7px 13px;font-size:12.5px;font-weight:600;
+    text-decoration:none;white-space:nowrap;
+  }
+  .no-phone{color:#aaa;font-size:11.5px;}
+  .empty-note{font-size:12px;color:#999;font-style:italic;}
+  .leaflet-popup-content{font-size:13px;}
+  @media (max-width:480px){
+    .topbar h1{font-size:14px;}
+    .search-wrap{width:100%;order:3;margin-left:0;}
+  }
+</style>
+</head>
+<body>
+
+<div id="map"></div>
+
+<div class="topbar">
+  <div>
+    <h1>BẢN ĐỒ HÀNH CHÍNH SỐ TỈNH CAO BẰNG</h1>
+    <div class="sub">56 xã, phường sau sắp xếp — nhấn vào từng chấm đỏ để xem thông tin</div>
+  </div>
+  <div class="search-wrap">
+    <input id="searchBox" type="text" placeholder="Tìm xã, phường..." autocomplete="off" />
+    <div id="searchResults"></div>
+  </div>
+</div>
+
+<div class="legend-badge"><span class="legend-dot"></span> Trụ sở xã / phường</div>
+<a class="admin-link" href="admin.html">Đăng nhập quản trị</a>
+
+<div id="panelOverlay" onclick="closePanel()"></div>
+<div id="panel">
+  <div class="panel-head">
+    <button class="panel-close" onclick="closePanel()">✕</button>
+    <div class="type" id="pType">—</div>
+    <h2 id="pTitle">—</h2>
+  </div>
+  <div class="panel-body" id="pBody"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+import { FIREBASE_CONFIG } from "./firebase-config.js";
+import { SEED_DATA } from "./seed-data.js";
+
+const app = initializeApp(FIREBASE_CONFIG);
+const db = getFirestore(app);
+
+const map = L.map('map', { zoomControl:false, attributionControl:true }).setView([22.72, 106.1], 9);
+L.control.zoom({ position:'bottomright' }).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 18,
+  attribution: '&copy; OpenStreetMap'
+}).addTo(map);
+
+const markers = {};
+let allData = [];
+
+function fmtPhone(dt){
+  if(!dt) return '<span class="no-phone">Chưa có SĐT</span>';
+  return `<a class="call-btn" href="tel:${dt.replace(/\s+/g,'')}">📞 ${dt}</a>`;
+}
+
+function leaderCard(roleLabel, ld){
+  if(!ld || !ld.ho_ten){
+    return `<div class="leader-card"><div><div class="ld-role">${roleLabel}</div><div class="empty-note">Chưa có thông tin</div></div></div>`;
+  }
+  const kiem = ld.kiem_chu_tich_hdnd ? ' <span class="ld-sub">(kiêm Chủ tịch HĐND)</span>' : '';
+  return `<div class="leader-card">
+    <div>
+      <div class="ld-role">${roleLabel}</div>
+      <div class="ld-name">${ld.ho_ten}${kiem}</div>
+    </div>
+    ${fmtPhone(ld.dien_thoai)}
+  </div>`;
+}
+
+function openPanel(d){
+  document.getElementById('pType').textContent = d.loai === 'phuong' ? 'Phường' : 'Xã';
+  document.getElementById('pTitle').textContent = d.ten_ngan;
+  const l = d.lanh_dao || {};
+  let html = `
+    <div class="stat-grid">
+      <div class="stat-box"><div class="label">Diện tích</div><div class="val">${d.dien_tich_km2} km²</div></div>
+      <div class="stat-box"><div class="label">Dân số</div><div class="val">${Number(d.dan_so_nguoi).toLocaleString('vi-VN')} người</div></div>
+      <div class="stat-box"><div class="label">Mật độ dân số</div><div class="val">${d.mat_do_nguoi_km2} ng/km²</div></div>
+      <div class="stat-box"><div class="label">Mã hành chính</div><div class="val">${d.ma_hanh_chinh}</div></div>
+    </div>
+    <div class="section-title">Hình thành từ</div>
+    <ul class="tienthan-list">${(d.hinh_thanh_tu||[]).map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="section-title">Lãnh đạo</div>
+    ${leaderCard('Lãnh đạo 1 — Bí thư Đảng uỷ', l.bi_thu)}
+    ${leaderCard('Lãnh đạo 2 — Phó Bí thư, Chủ tịch UBND', l.pbt_chu_tich_ubnd)}
+    ${leaderCard('Lãnh đạo 3 — Phó Bí thư Thường trực Đảng uỷ', l.pbt_thuong_truc)}
+  `;
+  if(l.chu_tich_hdnd_rieng && l.chu_tich_hdnd_rieng.ho_ten){
+    html += leaderCard('Lãnh đạo 4 — Chủ tịch HĐND', l.chu_tich_hdnd_rieng);
+  }
+  document.getElementById('pBody').innerHTML = html;
+  document.getElementById('panel').classList.add('open');
+  document.getElementById('panelOverlay').classList.add('show');
+}
+window.closePanel = function(){
+  document.getElementById('panel').classList.remove('open');
+  document.getElementById('panelOverlay').classList.remove('show');
+};
+
+function redIcon(){
+  return L.divIcon({
+    className:'',
+    html:'<div style="width:16px;height:16px;border-radius:50%;background:#c8102e;border:2.5px solid #fff;box-shadow:0 0 0 1px #c8102e, 0 2px 6px rgba(0,0,0,.4);"></div>',
+    iconSize:[16,16], iconAnchor:[8,8]
+  });
+}
+
+function renderMarkers(list){
+  list.forEach(d=>{
+    if(typeof d.lat !== 'number' || typeof d.lon !== 'number') return;
+    const m = L.marker([d.lat, d.lon], { icon: redIcon() }).addTo(map);
+    m.bindTooltip(d.ten, { direction:'top', offset:[0,-6] });
+    m.on('click', ()=> openPanel(d));
+    markers[d.id] = m;
+  });
+}
+
+async function loadData(){
+  try{
+    const snap = await getDocs(collection(db, 'bdhc_don_vi'));
+    if(!snap.empty){
+      const list = [];
+      snap.forEach(doc=> list.push(doc.data()));
+      return list;
+    }
+  }catch(e){ console.warn('Không đọc được Firestore, dùng dữ liệu mẫu cục bộ:', e); }
+  return SEED_DATA;
+}
+
+loadData().then(list=>{
+  allData = list;
+  renderMarkers(list);
+  setupSearch(list);
+});
+
+function setupSearch(list){
+  const box = document.getElementById('searchBox');
+  const results = document.getElementById('searchResults');
+  box.addEventListener('input', ()=>{
+    const q = box.value.trim().toLowerCase();
+    if(!q){ results.style.display='none'; return; }
+    const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const matches = list.filter(d=> norm(d.ten).includes(norm(q))).slice(0,8);
+    if(matches.length===0){ results.style.display='none'; return; }
+    results.innerHTML = matches.map(d=>`<div data-id="${d.id}">${d.ten}</div>`).join('');
+    results.style.display='block';
+    results.querySelectorAll('div').forEach(el=>{
+      el.onclick = ()=>{
+        const d = list.find(x=>x.id===el.dataset.id);
+        if(d){
+          map.setView([d.lat, d.lon], 13);
+          openPanel(d);
+        }
+        results.style.display='none';
+        box.value = d ? d.ten : '';
+      };
+    });
+  });
+  document.addEventListener('click', (e)=>{
+    if(!e.target.closest('.search-wrap')) results.style.display='none';
+  });
+}
+</script>
+</body>
+</html>
