@@ -255,15 +255,20 @@ function renderHotspots(list){
 }
 
 async function loadData(){
+  // Luôn lấy đủ 56 xã, phường làm NỀN (dữ liệu mẫu), sau đó GHI ĐÈ từng bản ghi
+  // bằng dữ liệu đã nhập trong Firestore (nếu có). Tránh lỗi: trước đây hễ
+  // Firestore có DÙ CHỈ 1 bản ghi là toàn bộ 55 xã, phường còn lại bị ẩn khỏi
+  // bản đồ (mất vùng chạm), vì khi đó hàm trả về đúng mỗi bản ghi đã nhập.
+  const byId = {};
+  SEED_DATA.forEach(d=> byId[d.id] = d);
   try{
     const snap = await getDocs(collection(db, 'bdhc_don_vi'));
-    if(!snap.empty){
-      const list = [];
-      snap.forEach(doc=> list.push(doc.data()));
-      return list;
-    }
+    snap.forEach(doc=>{
+      const d = doc.data();
+      byId[doc.id] = { ...(byId[doc.id] || {}), ...d };
+    });
   }catch(e){ console.warn('Không đọc được Firestore, dùng dữ liệu mẫu cục bộ:', e); }
-  return SEED_DATA;
+  return Object.values(byId);
 }
 
 loadData().then(list=>{
