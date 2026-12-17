@@ -13,6 +13,7 @@
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;height:100%;overflow:hidden;font-family:"Segoe UI",Roboto,Arial,sans-serif;}
   #map{position:fixed;inset:0;z-index:1;height:100svh;width:100vw;background:#dce6ee;}
+  #map.hoverable{cursor:pointer;}
   .leaflet-control-attribution{font-size:9.5px;max-width:60vw;}
   .topbar{
     position:absolute;top:0;left:0;right:0;z-index:1000;
@@ -37,9 +38,8 @@
   .legend-badge{
     position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:calc(14px + env(safe-area-inset-left));z-index:1000;background:rgba(255,255,255,.92);
     padding:8px 12px;border-radius:10px;font-size:11px;color:#333;box-shadow:0 2px 10px rgba(0,0,0,.2);
-    display:flex;align-items:center;gap:8px;
+    display:flex;align-items:center;gap:8px;max-width:58vw;
   }
-  .legend-dot{width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 1px var(--red);}
   .admin-link{
     position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));right:calc(14px + env(safe-area-inset-right));z-index:1000;
     background:rgba(255,255,255,.9);color:#333;text-decoration:none;font-size:11px;
@@ -102,7 +102,7 @@
 <div class="topbar">
   <div>
     <h1>BẢN ĐỒ HÀNH CHÍNH SỐ TỈNH CAO BẰNG</h1>
-    <div class="sub">56 xã, phường sau sắp xếp — nhấn vào từng chấm đỏ để xem thông tin</div>
+    <div class="sub">56 xã, phường sau sắp xếp — chạm vào tên xã, phường trên bản đồ để xem thông tin</div>
   </div>
   <div class="search-wrap">
     <input id="searchBox" type="text" placeholder="Tìm xã, phường..." autocomplete="off" />
@@ -110,7 +110,7 @@
   </div>
 </div>
 
-<div class="legend-badge"><span class="legend-dot"></span> Trụ sở xã / phường</div>
+<div class="legend-badge">💡 Phóng to bản đồ rồi chạm/nhấn vào tên xã, phường để xem thông tin</div>
 <a class="admin-link" href="admin.html">Đăng nhập quản trị</a>
 
 <div id="panelOverlay" onclick="closePanel()"></div>
@@ -133,17 +133,48 @@ import { SEED_DATA } from "./seed-data.js";
 const app = initializeApp(FIREBASE_CONFIG);
 const db = getFirestore(app);
 
-// Ranh giới ảnh bản đồ hành chính chính thức (đã hiệu chỉnh theo lưới kinh/vĩ độ in trên bản đồ gốc)
-const MAP_IMAGE_BOUNDS = [[22.334881, 105.264497], [23.133178, 106.851825]];
-const map = L.map('map', { zoomControl:false, attributionControl:true, minZoom:7, maxZoom:16 });
+// Kích thước thật của ảnh bản đồ (px)
+const IMG_W = 3600, IMG_H = 1930;
+
+// Toạ độ điểm (px_x, px_y) của TÊN từng xã/phường được in trên ảnh bản đồ gốc
+// (xác định trực tiếp bằng cách xem ảnh phóng to, không qua quy đổi kinh/vĩ độ
+// nên không còn sai số georeference — khớp chính xác với chữ in trên bản đồ)
+const PIXEL_POS = {
+  'phuong-thuc-phan':[2050,1070], 'phuong-nung-tri-cao':[2180,1035], 'phuong-tan-giang':[2210,1220],
+  'xa-bao-lam':[610,745], 'xa-ly-bon':[640,555], 'xa-nam-quang':[365,543], 'xa-quang-lam':[195,655],
+  'xa-yen-tho':[615,965], 'xa-bao-lac':[790,418], 'xa-coc-pang':[702,255], 'xa-co-ba':[1050,335],
+  'xa-khanh-xuan':[1090,528], 'xa-xuan-truong':[1275,620], 'xa-hung-dao':[955,730], 'xa-huy-giap':[1180,845],
+  'xa-son-lo':[1010,935], 'xa-thong-nong':[1660,775], 'xa-can-yen':[1530,615], 'xa-thanh-long':[1470,840],
+  'xa-truong-ha':[1725,600], 'xa-lung-nam':[1895,515], 'xa-tong-cot':[2085,423], 'xa-ha-quang':[2005,690],
+  'xa-tra-linh':[2365,870], 'xa-quang-han':[2275,695], 'xa-quang-trung':[2560,683], 'xa-trung-khanh':[2775,665],
+  'xa-dinh-phong':[2880,565], 'xa-dam-thuy':[3200,740], 'xa-doai-duong':[2845,905], 'xa-ly-quoc':[3350,805],
+  'xa-quang-long':[3310,1010], 'xa-ha-lang':[3170,1230], 'xa-vinh-quy':[3070,1080], 'xa-quang-uyen':[2535,980],
+  'xa-doc-lap':[2805,995], 'xa-hanh-phuc':[2635,1235], 'xa-be-van-dan':[2895,1295], 'xa-phuc-hoa':[2935,1445],
+  'xa-hoa-an':[2175,855], 'xa-nam-tuan':[2025,845], 'xa-nguyen-hue':[2380,1055], 'xa-bach-dang':[2035,1340],
+  'xa-nguyen-binh':[1615,1095], 'xa-tinh-tuc':[1425,1060], 'xa-ca-thanh':[1320,970], 'xa-minh-tam':[1840,1045],
+  'xa-phan-thanh':[1210,1250], 'xa-tam-kim':[1770,1320], 'xa-thanh-cong':[1405,1340], 'xa-dong-khe':[2550,1800],
+  'xa-canh-tan':[2260,1440], 'xa-kim-dong':[2435,1430], 'xa-minh-khai':[2115,1575], 'xa-thach-an':[2615,1485],
+  'xa-duc-long':[2780,1630]
+};
+
+// Đổi toạ độ pixel ảnh (x,y từ góc trên-trái) sang [lat,lng] cho CRS.Simple
+// (ảnh được gắn với bounds [[0,0],[IMG_H,IMG_W]] nên y gốc-ảnh phải đảo ngược)
+function pxToLatLng(px, py){ return [IMG_H - py, px]; }
+
+const IMAGE_BOUNDS = [[0,0],[IMG_H, IMG_W]];
+const map = L.map('map', {
+  crs: L.CRS.Simple,
+  zoomControl:false, attributionControl:true,
+  minZoom:-4, maxZoom:5, zoomSnap:0.1, zoomDelta:1
+});
 L.control.zoom({ position:'bottomright' }).addTo(map);
-L.imageOverlay('assets/map-overlay.jpg', MAP_IMAGE_BOUNDS, {
+L.imageOverlay('assets/map-overlay.jpg', IMAGE_BOUNDS, {
   attribution: 'Bản đồ phương án sắp xếp ĐVHC cấp xã tỉnh Cao Bằng — UBND tỉnh Cao Bằng, 2025'
 }).addTo(map);
-map.fitBounds(MAP_IMAGE_BOUNDS);
-map.setMaxBounds(L.latLngBounds(MAP_IMAGE_BOUNDS).pad(0.15));
+map.fitBounds(IMAGE_BOUNDS);
+map.setMaxBounds(L.latLngBounds(IMAGE_BOUNDS).pad(0.15));
 
-const markers = {};
+const hotspots = {};
 let allData = [];
 
 function fmtPhone(dt){
@@ -194,21 +225,24 @@ window.closePanel = function(){
   document.getElementById('panelOverlay').classList.remove('show');
 };
 
-function redIcon(){
-  return L.divIcon({
-    className:'',
-    html:'<div style="width:16px;height:16px;border-radius:50%;background:#c8102e;border:2.5px solid #fff;box-shadow:0 0 0 1px #c8102e, 0 2px 6px rgba(0,0,0,.4);"></div>',
-    iconSize:[16,16], iconAnchor:[8,8]
-  });
-}
-
-function renderMarkers(list){
+// Vùng chạm vô hình đặt đúng vị trí TÊN xã/phường in trên bản đồ.
+// Bán kính tính theo pixel MÀN HÌNH (không đổi theo mức zoom), nên khi phóng to
+// bản đồ các tên ở gần nhau sẽ tách xa nhau trên màn hình, giúp chạm chính xác.
+function renderHotspots(list){
   list.forEach(d=>{
-    if(typeof d.lat !== 'number' || typeof d.lon !== 'number') return;
-    const m = L.marker([d.lat, d.lon], { icon: redIcon() }).addTo(map);
-    m.bindTooltip(d.ten, { direction:'top', offset:[0,-6] });
-    m.on('click', ()=> openPanel(d));
-    markers[d.id] = m;
+    const pos = PIXEL_POS[d.id];
+    if(!pos) return;
+    const latlng = pxToLatLng(pos[0], pos[1]);
+    const c = L.circleMarker(latlng, {
+      radius: 26,
+      stroke:false, fill:true, fillOpacity:0.001, fillColor:'#c8102e',
+      interactive:true, bubblingMouseEvents:false
+    }).addTo(map);
+    c.bindTooltip(d.ten, { direction:'top', offset:[0,-6] });
+    c.on('mouseover', ()=> c.setStyle({ fillOpacity:0.18 }));
+    c.on('mouseout', ()=> c.setStyle({ fillOpacity:0.001 }));
+    c.on('click', ()=> openPanel(d));
+    hotspots[d.id] = c;
   });
 }
 
@@ -226,7 +260,7 @@ async function loadData(){
 
 loadData().then(list=>{
   allData = list;
-  renderMarkers(list);
+  renderHotspots(list);
   setupSearch(list);
 });
 
@@ -244,8 +278,9 @@ function setupSearch(list){
     results.querySelectorAll('div').forEach(el=>{
       el.onclick = ()=>{
         const d = list.find(x=>x.id===el.dataset.id);
-        if(d){
-          map.setView([d.lat, d.lon], 13);
+        const pos = d && PIXEL_POS[d.id];
+        if(d && pos){
+          map.setView(pxToLatLng(pos[0], pos[1]), 2);
           openPanel(d);
         }
         results.style.display='none';
