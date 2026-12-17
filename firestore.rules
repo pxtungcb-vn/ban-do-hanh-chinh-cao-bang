@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function emailLower() {
+      return request.auth.token.email.lower();
+    }
+    function phanQuyenDoc() {
+      return get(/databases/$(database)/documents/bdhc_phan_quyen/$(emailLower())).data;
+    }
+    function coPhanQuyen() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/bdhc_phan_quyen/$(emailLower()));
+    }
+    function isAdmin() {
+      return coPhanQuyen() && phanQuyenDoc().vai_tro == 'admin';
+    }
+    function isBienTapCuaXa(xaId) {
+      return coPhanQuyen()
+        && phanQuyenDoc().vai_tro == 'bien_tap'
+        && phanQuyenDoc().xa_id == xaId;
+    }
+
+    // Dữ liệu bản đồ: ai cũng đọc được (trang hiển thị công khai),
+    // chỉ admin hoặc biên tập được phân công của đúng xã đó mới được sửa.
+    match /bdhc_don_vi/{xaId} {
+      allow read: if true;
+      allow write: if isAdmin() || isBienTapCuaXa(xaId);
+    }
+
+    // Phân quyền người dùng: chỉ admin được thêm/sửa/xoá.
+    // Một người dùng được đọc đúng bản ghi quyền của chính mình (để app kiểm tra sau đăng nhập).
+    match /bdhc_phan_quyen/{emailId} {
+      allow read: if request.auth != null
+        && (request.auth.token.email.lower() == emailId || isAdmin());
+      allow write: if isAdmin();
+    }
+  }
+}
