@@ -287,6 +287,7 @@ function renderUserBox(user){
       <div>${user.displayName||user.email}</div>
       <div style="opacity:.75;font-size:11px;">${nhanVaiTro(currentRole.vai_tro)}${currentRole.xa_id ? ' — ' + (currentRole.ten||currentRole.xa_id) : ''}</div>
     </div>
+    <a class="btn btn-ghost" href="index.html" style="text-decoration:none;display:inline-block;">Xem bản đồ</a>
     ${laTaiKhoanMatKhau ? '<button class="btn-ghost" id="btnDoiMk">Đổi mật khẩu</button>' : ''}
     <button class="btn-ghost" id="btnLogout">Đăng xuất</button>
   `;
