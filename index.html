@@ -134,7 +134,7 @@ const app = initializeApp(FIREBASE_CONFIG);
 const db = getFirestore(app);
 
 // Ranh giới ảnh bản đồ hành chính chính thức (đã hiệu chỉnh theo lưới kinh/vĩ độ in trên bản đồ gốc)
-const MAP_IMAGE_BOUNDS = [[22.203428, 105.256092], [23.158121, 106.859551]];
+const MAP_IMAGE_BOUNDS = [[22.334881, 105.264497], [23.133178, 106.851825]];
 const map = L.map('map', { zoomControl:false, attributionControl:true, minZoom:7, maxZoom:16 });
 L.control.zoom({ position:'bottomright' }).addTo(map);
 L.imageOverlay('assets/map-overlay.jpg', MAP_IMAGE_BOUNDS, {
